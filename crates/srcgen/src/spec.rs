@@ -11,7 +11,7 @@ const SPEC_BYTES_MAX: u64 = 64 * 1024 * 1024;
 #[derive(Deserialize)]
 pub struct ChampionEntry {
     pub alias: String,
-    pub id: i16,
+    pub id: i32,
     pub name: String,
 }
 

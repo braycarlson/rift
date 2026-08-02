@@ -15,6 +15,8 @@ use crate::spec::{
     self, ChampionEntry, NumericEntry, OpenApi, QueueTypeEntry, RoutesTable, StringEntry,
 };
 
+const CHAMPION_ID_MAX: i32 = i16::MAX as i32;
+const CHAMPION_ID_MIN: i32 = i16::MIN as i32;
 const GENERATED_FILE_COUNT: u32 = 6;
 
 const MOD_SOURCE: &str =
@@ -51,7 +53,9 @@ pub fn generate_all(
 
     overlay::overlays_apply(&mut open_api, spec_manual_directory)?;
 
-    let champions: Vec<ChampionEntry> = spec::spec_load(spec_directory, "champion-summary.json")?;
+    let champions_raw: Vec<ChampionEntry> =
+        spec::spec_load(spec_directory, "champion-summary.json")?;
+
     let game_modes: Vec<StringEntry> = spec::spec_load(spec_directory, "gameModes.json")?;
     let game_types: Vec<StringEntry> = spec::spec_load(spec_directory, "gameTypes.json")?;
     let maps: Vec<NumericEntry<u16>> = spec::spec_load(spec_directory, "maps.json")?;
@@ -59,6 +63,8 @@ pub fn generate_all(
     let queues: Vec<NumericEntry<u16>> = spec::spec_load(spec_directory, "queues.json")?;
     let routes_table: RoutesTable = spec::spec_load(spec_directory, "routesTable.json")?;
     let seasons: Vec<NumericEntry<u8>> = spec::spec_load(spec_directory, "seasons.json")?;
+
+    let champions = champions_filter(champions_raw);
 
     assert!(!champions.is_empty(), "champion spec must not be empty");
     assert!(!game_modes.is_empty(), "game mode spec must not be empty");
@@ -93,6 +99,32 @@ pub fn generate_all(
     files_write(target_directory, &files)?;
 
     Ok(())
+}
+
+fn champions_filter(entries: Vec<ChampionEntry>) -> Vec<ChampionEntry> {
+    assert!(!entries.is_empty(), "champion spec must not be empty");
+
+    let count_input = entries.len();
+    let mut retained: Vec<ChampionEntry> = Vec::with_capacity(count_input);
+
+    for entry in entries {
+        if (CHAMPION_ID_MIN..=CHAMPION_ID_MAX).contains(&entry.id) {
+            retained.push(entry);
+        }
+    }
+
+    let count_skipped = count_input - retained.len();
+
+    if count_skipped > 0 {
+        println!("skipped {count_skipped} champion entries with ids outside i16");
+    }
+
+    assert!(
+        !retained.is_empty(),
+        "champion spec must retain at least one entry"
+    );
+
+    retained
 }
 
 fn files_write(target_directory: &Path, files: &[(&str, String)]) -> anyhow::Result<()> {

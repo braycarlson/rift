@@ -337,6 +337,12 @@ fn champions_emit(output: &mut String, champions: &[ChampionEntry]) {
     let mut pairs = Vec::with_capacity(champions.len());
 
     for champion in champions {
+        assert!(
+            i16::try_from(champion.id).is_ok(),
+            "champion id must fit i16: {}",
+            champion.id
+        );
+
         pairs.push(ConstPair {
             doc: format!("{}.", champion.name),
             name: naming::const_name(&champion.alias),
@@ -362,7 +368,7 @@ fn champions_emit(output: &mut String, champions: &[ChampionEntry]) {
     );
 
     let mut iterations: u32 = 0;
-    let mut id_previous: i16 = i16::MIN;
+    let mut id_previous: i32 = i32::MIN;
 
     for champion in champions {
         iterations += 1;
