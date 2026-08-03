@@ -13,7 +13,7 @@ jobs:
   regen:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v8
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -31,7 +31,7 @@ jobs:
         run: cargo clippy --all-targets
 
       - name: Open pull request when output changed
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: regen/srcgen
           commit-message: "chore: regenerate srcgen output from upstream specs"
