@@ -3707,7 +3707,7 @@ pub mod tournament_stub_v5 {
         #[serde(rename = "enoughPlayers")]
         pub enough_players: bool,
         /// The map type of the game.
-        /// (Legal values: SUMMONERS_RIFT, HOWLING_ABYSS)
+        /// (Legal values: SUMMONERS_RIFT, HOWLING_ABYSS, LEAGUE_CLASSIC)
         #[serde(rename = "mapType")]
         pub map_type: String,
         /// Optional string that may contain any data in any format, if specified at all. Used to
@@ -3828,7 +3828,7 @@ pub mod tournament_v5 {
         #[serde(rename = "enoughPlayers")]
         pub enough_players: bool,
         /// The map type of the game.
-        /// (Legal values: SUMMONERS_RIFT, HOWLING_ABYSS)
+        /// (Legal values: SUMMONERS_RIFT, HOWLING_ABYSS, LEAGUE_CLASSIC)
         #[serde(rename = "mapType")]
         pub map_type: String,
         /// Optional string that may contain any data in any format, if specified at all. Used to
