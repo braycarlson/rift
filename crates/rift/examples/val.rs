@@ -7,9 +7,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let api = RiotApi::new(RiotApiConfig::from_env()?)?;
 
-    let content = api
-        .val_content_v1_get_content(ValPlatformRoute::Na, None)
-        .await?;
+    let content = api.val_content_v1_get_content(ValPlatformRoute::Na, None).await?;
 
     println!("Valorant content version: {}", content.version);
     println!("  acts:       {}", content.acts.len());

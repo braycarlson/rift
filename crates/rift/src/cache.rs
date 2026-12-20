@@ -11,11 +11,7 @@ const ENTRIES_MAX_DEFAULT: usize = 4_096;
 pub const ENTRY_BYTES_MAX_DEFAULT: usize = 1024 * 1024;
 const TTL_OVERRIDE_COUNT_MAX: usize = 64;
 
-const TTL_TABLE: [(&str, u64); 3] = [
-    ("match-v5.", 3_600),
-    ("summoner-v4.", 300),
-    ("-status-", 60),
-];
+const TTL_TABLE: [(&str, u64); 3] = [("match-v5.", 3_600), ("summoner-v4.", 300), ("-status-", 60)];
 
 /// Configuration for the optional in-memory response cache (feature `cache`).
 ///
@@ -38,21 +34,14 @@ impl CacheConfig {
     #[must_use]
     pub fn new(entries_max: usize, entry_bytes_max: usize) -> CacheConfig {
         assert!(entries_max >= 1, "entries_max must be positive");
-        assert!(
-            entries_max <= ENTRIES_MAX_DEFAULT,
-            "entries_max exceeds {ENTRIES_MAX_DEFAULT}"
-        );
+        assert!(entries_max <= ENTRIES_MAX_DEFAULT, "entries_max exceeds {ENTRIES_MAX_DEFAULT}");
         assert!(entry_bytes_max >= 1, "entry_bytes_max must be positive");
         assert!(
             entry_bytes_max <= ENTRY_BYTES_MAX_DEFAULT,
             "entry_bytes_max exceeds {ENTRY_BYTES_MAX_DEFAULT}"
         );
 
-        CacheConfig {
-            entries_max,
-            entry_bytes_max,
-            ttl_overrides: Vec::new(),
-        }
+        CacheConfig { entries_max, entry_bytes_max, ttl_overrides: Vec::new() }
     }
 
     #[doc(hidden)]
@@ -108,17 +97,11 @@ impl ResponseCache {
     #[must_use]
     pub fn new(config: CacheConfig) -> ResponseCache {
         assert!(config.entries_max >= 1, "entries_max must be positive");
-        assert!(
-            config.entry_bytes_max >= 1,
-            "entry_bytes_max must be positive"
-        );
+        assert!(config.entry_bytes_max >= 1, "entry_bytes_max must be positive");
 
         ResponseCache {
             config,
-            inner: Mutex::new(Inner {
-                entries: FxHashMap::default(),
-                order: VecDeque::new(),
-            }),
+            inner: Mutex::new(Inner { entries: FxHashMap::default(), order: VecDeque::new() }),
         }
     }
 
@@ -155,11 +138,7 @@ impl ResponseCache {
         let key = url_hash(url);
         let expires_at = Instant::now() + Duration::from_secs(ttl);
 
-        let entry = Entry {
-            bytes: bytes.clone(),
-            expires_at,
-            url: Box::from(url),
-        };
+        let entry = Entry { bytes: bytes.clone(), expires_at, url: Box::from(url) };
 
         let mut inner = self.lock();
 
@@ -178,9 +157,7 @@ impl ResponseCache {
     }
 
     pub fn lock(&self) -> std::sync::MutexGuard<'_, Inner> {
-        self.inner
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
+        self.inner.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 }
 
@@ -192,10 +169,7 @@ fn evict_to_capacity(inner: &mut Inner, entries_max: usize) {
     while inner.entries.len() >= entries_max {
         iterations += 1;
 
-        assert!(
-            iterations <= entries_max + 1,
-            "eviction exceeded {entries_max} iterations"
-        );
+        assert!(iterations <= entries_max + 1, "eviction exceeded {entries_max} iterations");
 
         let Some(key) = inner.order.pop_front() else {
             break;

@@ -254,8 +254,6 @@ where
         serde_json::Value::String(text) => text
             .parse::<u32>()
             .map_err(|_| serde::de::Error::custom("profile icon id must parse as u32")),
-        _ => Err(serde::de::Error::custom(
-            "profile icon id must be a number or string",
-        )),
+        _ => Err(serde::de::Error::custom("profile icon id must be a number or string")),
     }
 }

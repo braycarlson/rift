@@ -178,10 +178,7 @@ impl RiotApi {
     ) -> Result<super::models::account_v1::AccountDto, Error> {
         assert!(!puuid.is_empty(), "puuid must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/riot/account/v1/accounts/by-puuid/{}",
-            path_encode(puuid)
-        ));
+        let path = Cow::Owned(format!("/riot/account/v1/accounts/by-puuid/{}", path_encode(puuid)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -243,10 +240,7 @@ impl RiotApi {
         route: PlatformRoute,
         encrypted_puuid: &str,
     ) -> Result<Vec<super::models::champion_mastery_v4::ChampionMasteryDto>, Error> {
-        assert!(
-            !encrypted_puuid.is_empty(),
-            "encrypted puuid must not be empty"
-        );
+        assert!(!encrypted_puuid.is_empty(), "encrypted puuid must not be empty");
 
         let path = Cow::Owned(format!(
             "/lol/champion-mastery/v4/champion-masteries/by-puuid/{}",
@@ -279,10 +273,7 @@ impl RiotApi {
         encrypted_puuid: &str,
         champion_id: i32,
     ) -> Result<super::models::champion_mastery_v4::ChampionMasteryDto, Error> {
-        assert!(
-            !encrypted_puuid.is_empty(),
-            "encrypted puuid must not be empty"
-        );
+        assert!(!encrypted_puuid.is_empty(), "encrypted puuid must not be empty");
 
         let path = Cow::Owned(format!(
             "/lol/champion-mastery/v4/champion-masteries/by-puuid/{}/by-champion/{}",
@@ -316,10 +307,7 @@ impl RiotApi {
         route: PlatformRoute,
         encrypted_puuid: &str,
     ) -> Result<i32, Error> {
-        assert!(
-            !encrypted_puuid.is_empty(),
-            "encrypted puuid must not be empty"
-        );
+        assert!(!encrypted_puuid.is_empty(), "encrypted puuid must not be empty");
 
         let path = Cow::Owned(format!(
             "/lol/champion-mastery/v4/scores/by-puuid/{}",
@@ -353,10 +341,7 @@ impl RiotApi {
         encrypted_puuid: &str,
         count: Option<i32>,
     ) -> Result<Vec<super::models::champion_mastery_v4::ChampionMasteryDto>, Error> {
-        assert!(
-            !encrypted_puuid.is_empty(),
-            "encrypted puuid must not be empty"
-        );
+        assert!(!encrypted_puuid.is_empty(), "encrypted puuid must not be empty");
 
         let path = Cow::Owned(format!(
             "/lol/champion-mastery/v4/champion-masteries/by-puuid/{}/top",
@@ -426,10 +411,7 @@ impl RiotApi {
     ) -> Result<Vec<super::models::clash_v1::PlayerDto>, Error> {
         assert!(!puuid.is_empty(), "puuid must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/clash/v1/players/by-puuid/{}",
-            path_encode(puuid)
-        ));
+        let path = Cow::Owned(format!("/lol/clash/v1/players/by-puuid/{}", path_encode(puuid)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -514,10 +496,8 @@ impl RiotApi {
     ) -> Result<Option<super::models::clash_v1::TournamentDto>, Error> {
         assert!(!team_id.is_empty(), "team id must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/clash/v1/tournaments/by-team/{}",
-            path_encode(team_id)
-        ));
+        let path =
+            Cow::Owned(format!("/lol/clash/v1/tournaments/by-team/{}", path_encode(team_id)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -616,10 +596,8 @@ impl RiotApi {
     ) -> Result<super::models::league_v4::LeagueListDto, Error> {
         assert!(!queue.is_empty(), "queue must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/league/v4/challengerleagues/by-queue/{}",
-            path_encode(queue)
-        ));
+        let path =
+            Cow::Owned(format!("/lol/league/v4/challengerleagues/by-queue/{}", path_encode(queue)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -753,15 +731,10 @@ impl RiotApi {
         route: PlatformRoute,
         encrypted_puuid: &str,
     ) -> Result<Vec<super::models::league_v4::LeagueEntryDto>, Error> {
-        assert!(
-            !encrypted_puuid.is_empty(),
-            "encrypted puuid must not be empty"
-        );
+        assert!(!encrypted_puuid.is_empty(), "encrypted puuid must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/league/v4/entries/by-puuid/{}",
-            path_encode(encrypted_puuid)
-        ));
+        let path =
+            Cow::Owned(format!("/lol/league/v4/entries/by-puuid/{}", path_encode(encrypted_puuid)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -790,10 +763,8 @@ impl RiotApi {
     ) -> Result<super::models::league_v4::LeagueListDto, Error> {
         assert!(!queue.is_empty(), "queue must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/league/v4/masterleagues/by-queue/{}",
-            path_encode(queue)
-        ));
+        let path =
+            Cow::Owned(format!("/lol/league/v4/masterleagues/by-queue/{}", path_encode(queue)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -874,10 +845,7 @@ impl RiotApi {
         route: PlatformRoute,
         challenge_id: i64,
     ) -> Result<Option<super::models::lol_challenges_v1::ChallengeConfigInfoDto>, Error> {
-        let path = Cow::Owned(format!(
-            "/lol/challenges/v1/challenges/{}/config",
-            challenge_id
-        ));
+        let path = Cow::Owned(format!("/lol/challenges/v1/challenges/{}/config", challenge_id));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -944,10 +912,8 @@ impl RiotApi {
         route: PlatformRoute,
         challenge_id: i64,
     ) -> Result<Option<rustc_hash::FxHashMap<String, f64>>, Error> {
-        let path = Cow::Owned(format!(
-            "/lol/challenges/v1/challenges/{}/percentiles",
-            challenge_id
-        ));
+        let path =
+            Cow::Owned(format!("/lol/challenges/v1/challenges/{}/percentiles", challenge_id));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -976,10 +942,7 @@ impl RiotApi {
     ) -> Result<super::models::lol_challenges_v1::PlayerInfoDto, Error> {
         assert!(!puuid.is_empty(), "puuid must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/challenges/v1/player-data/{}",
-            path_encode(puuid)
-        ));
+        let path = Cow::Owned(format!("/lol/challenges/v1/player-data/{}", path_encode(puuid)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -1010,10 +973,7 @@ impl RiotApi {
         assert!(!access_token.is_empty(), "access token must not be empty");
         assert!(!match_id.is_empty(), "match id must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/rso-match/v1/matches/{}",
-            path_encode(match_id)
-        ));
+        let path = Cow::Owned(format!("/lol/rso-match/v1/matches/{}", path_encode(match_id)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -1099,10 +1059,8 @@ impl RiotApi {
         assert!(!access_token.is_empty(), "access token must not be empty");
         assert!(!match_id.is_empty(), "match id must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/rso-match/v1/matches/{}/timeline",
-            path_encode(match_id)
-        ));
+        let path =
+            Cow::Owned(format!("/lol/rso-match/v1/matches/{}/timeline", path_encode(match_id)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -1267,10 +1225,7 @@ impl RiotApi {
     ) -> Result<Vec<String>, Error> {
         assert!(!puuid.is_empty(), "puuid must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lor/match/v1/matches/by-puuid/{}/ids",
-            path_encode(puuid)
-        ));
+        let path = Cow::Owned(format!("/lor/match/v1/matches/by-puuid/{}/ids", path_encode(puuid)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -1381,10 +1336,7 @@ impl RiotApi {
     ) -> Result<Vec<String>, Error> {
         assert!(!puuid.is_empty(), "puuid must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/match/v5/matches/by-puuid/{}/ids",
-            path_encode(puuid)
-        ));
+        let path = Cow::Owned(format!("/lol/match/v5/matches/by-puuid/{}/ids", path_encode(puuid)));
 
         let mut query_pairs: Vec<(&'static str, String)> = Vec::with_capacity(6);
 
@@ -1438,10 +1390,8 @@ impl RiotApi {
     ) -> Result<super::models::match_v5::ReplayDto, Error> {
         assert!(!puuid.is_empty(), "puuid must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/match/v5/matches/by-puuid/{}/replays",
-            path_encode(puuid)
-        ));
+        let path =
+            Cow::Owned(format!("/lol/match/v5/matches/by-puuid/{}/replays", path_encode(puuid)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -1470,10 +1420,7 @@ impl RiotApi {
     ) -> Result<Option<super::models::match_v5::TimelineDto>, Error> {
         assert!(!match_id.is_empty(), "match id must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/match/v5/matches/{}/timeline",
-            path_encode(match_id)
-        ));
+        let path = Cow::Owned(format!("/lol/match/v5/matches/{}/timeline", path_encode(match_id)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -1532,10 +1479,7 @@ impl RiotApi {
         route: PlatformRoute,
         encrypted_puuid: &str,
     ) -> Result<Option<super::models::spectator_tft_v5::CurrentGameInfo>, Error> {
-        assert!(
-            !encrypted_puuid.is_empty(),
-            "encrypted puuid must not be empty"
-        );
+        assert!(!encrypted_puuid.is_empty(), "encrypted puuid must not be empty");
 
         let path = Cow::Owned(format!(
             "/lol/spectator/tft/v5/active-games/by-puuid/{}",
@@ -1567,10 +1511,7 @@ impl RiotApi {
         route: PlatformRoute,
         encrypted_puuid: &str,
     ) -> Result<Option<super::models::spectator_v5::CurrentGameInfo>, Error> {
-        assert!(
-            !encrypted_puuid.is_empty(),
-            "encrypted puuid must not be empty"
-        );
+        assert!(!encrypted_puuid.is_empty(), "encrypted puuid must not be empty");
 
         let path = Cow::Owned(format!(
             "/lol/spectator/v5/active-games/by-summoner/{}",
@@ -1628,10 +1569,7 @@ impl RiotApi {
         route: PlatformRoute,
         encrypted_puuid: &str,
     ) -> Result<Option<super::models::summoner_v4::SummonerDto>, Error> {
-        assert!(
-            !encrypted_puuid.is_empty(),
-            "encrypted puuid must not be empty"
-        );
+        assert!(!encrypted_puuid.is_empty(), "encrypted puuid must not be empty");
 
         let path = Cow::Owned(format!(
             "/lol/summoner/v4/summoners/by-puuid/{}",
@@ -1836,10 +1774,7 @@ impl RiotApi {
     ) -> Result<Vec<super::models::tft_league_v1::TopRatedLadderEntryDto>, Error> {
         assert!(!queue.is_empty(), "queue must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/tft/league/v1/rated-ladders/{}/top",
-            path_encode(queue)
-        ));
+        let path = Cow::Owned(format!("/tft/league/v1/rated-ladders/{}/top", path_encode(queue)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -1898,10 +1833,7 @@ impl RiotApi {
     ) -> Result<Vec<String>, Error> {
         assert!(!puuid.is_empty(), "puuid must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/tft/match/v1/matches/by-puuid/{}/ids",
-            path_encode(puuid)
-        ));
+        let path = Cow::Owned(format!("/tft/match/v1/matches/by-puuid/{}/ids", path_encode(puuid)));
 
         let mut query_pairs: Vec<(&'static str, String)> = Vec::with_capacity(4);
 
@@ -1997,10 +1929,7 @@ impl RiotApi {
         route: PlatformRoute,
         encrypted_puuid: &str,
     ) -> Result<super::models::tft_summoner_v1::SummonerDto, Error> {
-        assert!(
-            !encrypted_puuid.is_empty(),
-            "encrypted puuid must not be empty"
-        );
+        assert!(!encrypted_puuid.is_empty(), "encrypted puuid must not be empty");
 
         let path = Cow::Owned(format!(
             "/tft/summoner/v1/summoners/by-puuid/{}",
@@ -2069,10 +1998,7 @@ impl RiotApi {
         route: RegionalRoute,
         tournament_code: &str,
     ) -> Result<super::models::tournament_stub_v5::LobbyEventV5DtoWrapper, Error> {
-        assert!(
-            !tournament_code.is_empty(),
-            "tournament code must not be empty"
-        );
+        assert!(!tournament_code.is_empty(), "tournament code must not be empty");
 
         let path = Cow::Owned(format!(
             "/lol/tournament-stub/v5/lobby-events/by-code/{}",
@@ -2104,15 +2030,10 @@ impl RiotApi {
         route: RegionalRoute,
         tournament_code: &str,
     ) -> Result<super::models::tournament_stub_v5::TournamentCodeV5Dto, Error> {
-        assert!(
-            !tournament_code.is_empty(),
-            "tournament code must not be empty"
-        );
+        assert!(!tournament_code.is_empty(), "tournament code must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/tournament-stub/v5/codes/{}",
-            path_encode(tournament_code)
-        ));
+        let path =
+            Cow::Owned(format!("/lol/tournament-stub/v5/codes/{}", path_encode(tournament_code)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -2245,10 +2166,7 @@ impl RiotApi {
         route: RegionalRoute,
         tournament_code: &str,
     ) -> Result<Vec<super::models::tournament_v5::TournamentGamesV5>, Error> {
-        assert!(
-            !tournament_code.is_empty(),
-            "tournament code must not be empty"
-        );
+        assert!(!tournament_code.is_empty(), "tournament code must not be empty");
 
         let path = Cow::Owned(format!(
             "/lol/tournament/v5/games/by-code/{}",
@@ -2280,10 +2198,7 @@ impl RiotApi {
         route: RegionalRoute,
         tournament_code: &str,
     ) -> Result<super::models::tournament_v5::LobbyEventV5DtoWrapper, Error> {
-        assert!(
-            !tournament_code.is_empty(),
-            "tournament code must not be empty"
-        );
+        assert!(!tournament_code.is_empty(), "tournament code must not be empty");
 
         let path = Cow::Owned(format!(
             "/lol/tournament/v5/lobby-events/by-code/{}",
@@ -2315,15 +2230,9 @@ impl RiotApi {
         route: RegionalRoute,
         tournament_code: &str,
     ) -> Result<super::models::tournament_v5::TournamentCodeV5Dto, Error> {
-        assert!(
-            !tournament_code.is_empty(),
-            "tournament code must not be empty"
-        );
+        assert!(!tournament_code.is_empty(), "tournament code must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/tournament/v5/codes/{}",
-            path_encode(tournament_code)
-        ));
+        let path = Cow::Owned(format!("/lol/tournament/v5/codes/{}", path_encode(tournament_code)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -2412,15 +2321,9 @@ impl RiotApi {
         tournament_code: &str,
         body: &super::models::tournament_v5::TournamentCodeUpdateParametersV5,
     ) -> Result<(), Error> {
-        assert!(
-            !tournament_code.is_empty(),
-            "tournament code must not be empty"
-        );
+        assert!(!tournament_code.is_empty(), "tournament code must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/lol/tournament/v5/codes/{}",
-            path_encode(tournament_code)
-        ));
+        let path = Cow::Owned(format!("/lol/tournament/v5/codes/{}", path_encode(tournament_code)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let body = serde_json::to_string(body).map_err(Error::body_serialize)?;
@@ -2451,10 +2354,7 @@ impl RiotApi {
     ) -> Result<Option<super::models::val_console_match_v1::MatchDto>, Error> {
         assert!(!match_id.is_empty(), "match id must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/val/match/console/v1/matches/{}",
-            path_encode(match_id)
-        ));
+        let path = Cow::Owned(format!("/val/match/console/v1/matches/{}", path_encode(match_id)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -2485,10 +2385,8 @@ impl RiotApi {
         assert!(!puuid.is_empty(), "puuid must not be empty");
         assert!(!platform_type.is_empty(), "platform type must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/val/match/console/v1/matchlists/by-puuid/{}",
-            path_encode(puuid)
-        ));
+        let path =
+            Cow::Owned(format!("/val/match/console/v1/matchlists/by-puuid/{}", path_encode(puuid)));
 
         let query_pairs: Vec<(&'static str, String)> =
             vec![("platformType", platform_type.to_string())];
@@ -2664,10 +2562,7 @@ impl RiotApi {
     ) -> Result<super::models::val_match_v1::MatchlistDto, Error> {
         assert!(!puuid.is_empty(), "puuid must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/val/match/v1/matchlists/by-puuid/{}",
-            path_encode(puuid)
-        ));
+        let path = Cow::Owned(format!("/val/match/v1/matchlists/by-puuid/{}", path_encode(puuid)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -2702,10 +2597,8 @@ impl RiotApi {
     ) -> Result<super::models::val_match_v1::RecentMatchesDto, Error> {
         assert!(!queue.is_empty(), "queue must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/val/match/v1/recent-matches/by-queue/{}",
-            path_encode(queue)
-        ));
+        let path =
+            Cow::Owned(format!("/val/match/v1/recent-matches/by-queue/{}", path_encode(queue)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
@@ -2736,10 +2629,8 @@ impl RiotApi {
     ) -> Result<Option<super::models::val_ranked_v1::LeaderboardDto>, Error> {
         assert!(!act_id.is_empty(), "act id must not be empty");
 
-        let path = Cow::Owned(format!(
-            "/val/ranked/v1/leaderboards/by-act/{}",
-            path_encode(act_id)
-        ));
+        let path =
+            Cow::Owned(format!("/val/ranked/v1/leaderboards/by-act/{}", path_encode(act_id)));
 
         let mut query_pairs: Vec<(&'static str, String)> = Vec::with_capacity(2);
 

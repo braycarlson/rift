@@ -35,10 +35,7 @@ fn eviction_drops_oldest_and_keeps_recent() {
         cache.insert(&format!("https://x/{index}.json"), &body);
     }
 
-    assert!(
-        cache.get("https://x/1.json").is_none(),
-        "oldest entry must be evicted"
-    );
+    assert!(cache.get("https://x/1.json").is_none(), "oldest entry must be evicted");
     assert!(
         cache.get(&format!("https://x/{inserts}.json")).is_some(),
         "most recent entry must be retained"

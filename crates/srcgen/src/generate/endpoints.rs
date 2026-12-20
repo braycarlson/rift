@@ -81,10 +81,7 @@ pub fn endpoints_generate(open_api: &OpenApi) -> anyhow::Result<String> {
     for record in &records {
         iterations += 1;
 
-        assert!(
-            iterations <= OPERATION_COUNT_MAX,
-            "operation count exceeds {OPERATION_COUNT_MAX}"
-        );
+        assert!(iterations <= OPERATION_COUNT_MAX, "operation count exceeds {OPERATION_COUNT_MAX}");
 
         let plan = method_plan(record)?;
 
@@ -100,10 +97,7 @@ pub fn endpoints_generate(open_api: &OpenApi) -> anyhow::Result<String> {
     output.push_str(&methods);
     output.push_str("}\n");
 
-    assert!(
-        output.contains("pub async fn"),
-        "endpoints output must contain methods"
-    );
+    assert!(output.contains("pub async fn"), "endpoints output must contain methods");
 
     Ok(output)
 }
@@ -114,14 +108,9 @@ fn bearer_ids_verify(records: &[OperationRecord]) {
     for bearer_id in &BEARER_OPERATION_IDS {
         iterations += 1;
 
+        assert!(iterations <= OPERATION_COUNT_MAX, "bearer id count exceeds {OPERATION_COUNT_MAX}");
         assert!(
-            iterations <= OPERATION_COUNT_MAX,
-            "bearer id count exceeds {OPERATION_COUNT_MAX}"
-        );
-        assert!(
-            records
-                .iter()
-                .any(|record| record.operation.id == *bearer_id),
+            records.iter().any(|record| record.operation.id == *bearer_id),
             "bearer operation id absent from spec: {bearer_id}",
         );
     }
@@ -136,10 +125,7 @@ fn operations_collect(open_api: &OpenApi) -> Vec<OperationRecord<'_>> {
     for (path, path_item) in &open_api.paths {
         iterations += 1;
 
-        assert!(
-            iterations <= OPERATION_COUNT_MAX,
-            "path count exceeds {OPERATION_COUNT_MAX}"
-        );
+        assert!(iterations <= OPERATION_COUNT_MAX, "path count exceeds {OPERATION_COUNT_MAX}");
 
         let operations: [(&'static str, Option<&Operation>); 5] = [
             ("DELETE", path_item.delete.as_ref()),
@@ -154,11 +140,7 @@ fn operations_collect(open_api: &OpenApi) -> Vec<OperationRecord<'_>> {
                 continue;
             };
 
-            records.push(OperationRecord {
-                method,
-                operation,
-                path,
-            });
+            records.push(OperationRecord { method, operation, path });
         }
     }
 
@@ -195,14 +177,9 @@ fn method_plan<'a>(record: &OperationRecord<'a>) -> anyhow::Result<MethodPlan<'a
         None => None,
     };
 
-    let description = operation
-        .description
-        .as_deref()
-        .or(operation.summary.as_deref());
-    let reference_url = operation
-        .external_docs
-        .as_ref()
-        .map(|external_docs| external_docs.url.as_str());
+    let description = operation.description.as_deref().or(operation.summary.as_deref());
+    let reference_url =
+        operation.external_docs.as_ref().map(|external_docs| external_docs.url.as_str());
 
     let return_type = type_of_response(operation)?;
     let nullable_404 = operation.nullable_404 && return_type != "()";
@@ -229,10 +206,7 @@ fn method_plan<'a>(record: &OperationRecord<'a>) -> anyhow::Result<MethodPlan<'a
     argument_count_verify(&plan);
 
     assert!(!plan.fn_name.is_empty(), "fn name must not be empty");
-    assert!(
-        !plan.return_type.is_empty(),
-        "return type must not be empty"
-    );
+    assert!(!plan.return_type.is_empty(), "return type must not be empty");
 
     Ok(plan)
 }
@@ -248,19 +222,14 @@ fn query_struct_of(
     }
 
     let name = format!("{}Query", naming::pascal_name(fn_name));
-    let lifetime = arguments_query_optional
-        .iter()
-        .any(|argument| argument.is_string);
+    let lifetime = arguments_query_optional.iter().any(|argument| argument.is_string);
 
     (Some(name), lifetime)
 }
 
 fn argument_count_verify(plan: &MethodPlan) {
-    let query_arguments = if plan.query_struct_name.is_some() {
-        1
-    } else {
-        plan.arguments_query_optional.len()
-    };
+    let query_arguments =
+        if plan.query_struct_name.is_some() { 1 } else { plan.arguments_query_optional.len() };
 
     let argument_count = ARGUMENT_BASE_COUNT
         + usize::from(plan.is_bearer)
@@ -303,11 +272,7 @@ fn parameters_partition(
         }
     }
 
-    Ok((
-        parameters_path,
-        parameters_query_required,
-        parameters_query_optional,
-    ))
+    Ok((parameters_path, parameters_query_required, parameters_query_optional))
 }
 
 fn arguments_path_ordered(
@@ -315,17 +280,12 @@ fn arguments_path_ordered(
     parameters_path: &[&Parameter],
     names_in_path: &[String],
 ) -> anyhow::Result<Vec<ArgumentSpec>> {
-    assert!(
-        names_in_path.len() == parameters_path.len(),
-        "path parameter mismatch: {path}",
-    );
+    assert!(names_in_path.len() == parameters_path.len(), "path parameter mismatch: {path}");
 
     let mut arguments = Vec::with_capacity(names_in_path.len());
 
     for name in names_in_path {
-        let Some(parameter) = parameters_path
-            .iter()
-            .find(|parameter| parameter.name == *name)
+        let Some(parameter) = parameters_path.iter().find(|parameter| parameter.name == *name)
         else {
             anyhow::bail!("path parameter missing from spec: {name} in {path}");
         };
@@ -353,11 +313,8 @@ fn arguments_build(parameters: &[&Parameter]) -> anyhow::Result<Vec<ArgumentSpec
 
 fn argument_build(parameter: &Parameter) -> anyhow::Result<ArgumentSpec> {
     let field_name = naming::field_name(&parameter.name);
-    let ident = if naming::is_rust_keyword(&field_name) {
-        format!("r#{field_name}")
-    } else {
-        field_name
-    };
+    let ident =
+        if naming::is_rust_keyword(&field_name) { format!("r#{field_name}") } else { field_name };
 
     let (type_text, is_string) = type_of_parameter(parameter)?;
 
@@ -418,20 +375,13 @@ fn query_struct_emit(structs: &mut String, plan: &MethodPlan) {
         return;
     };
 
-    assert!(
-        !plan.arguments_query_optional.is_empty(),
-        "query struct must have fields"
-    );
+    assert!(!plan.arguments_query_optional.is_empty(), "query struct must have fields");
     assert!(
         plan.arguments_query_optional.len() <= PARAMETER_COUNT_MAX as usize,
         "query argument count exceeds {PARAMETER_COUNT_MAX}"
     );
 
-    let lifetime = if plan.query_struct_lifetime {
-        "<'a>"
-    } else {
-        ""
-    };
+    let lifetime = if plan.query_struct_lifetime { "<'a>" } else { "" };
 
     let struct_doc = format!("Optional query parameters for `{}`.", plan.fn_name);
 
@@ -452,11 +402,7 @@ fn query_struct_emit(structs: &mut String, plan: &MethodPlan) {
     });
 
     for argument in sorted {
-        let type_text = if argument.is_string {
-            "&'a str"
-        } else {
-            argument.type_text
-        };
+        let type_text = if argument.is_string { "&'a str" } else { argument.type_text };
 
         let field_fallback = format!("`{}` query parameter.", argument.name_original);
 
@@ -470,10 +416,7 @@ fn query_struct_emit(structs: &mut String, plan: &MethodPlan) {
 
 fn method_emit(methods: &mut String, plan: &MethodPlan) {
     assert!(!plan.fn_name.is_empty(), "fn name must not be empty");
-    assert!(
-        !plan.return_type.is_empty(),
-        "return type must not be empty"
-    );
+    assert!(!plan.return_type.is_empty(), "return type must not be empty");
 
     method_doc_emit(methods, plan);
     signature_emit(methods, plan);
@@ -487,16 +430,9 @@ fn method_emit(methods: &mut String, plan: &MethodPlan) {
         );
     }
 
-    let body_expression = if plan.body_type.is_some() {
-        "Some(body)"
-    } else {
-        "None"
-    };
-    let auth_expression = if plan.is_bearer {
-        "Auth::Bearer(access_token.to_string())"
-    } else {
-        "Auth::ApiKey"
-    };
+    let body_expression = if plan.body_type.is_some() { "Some(body)" } else { "None" };
+    let auth_expression =
+        if plan.is_bearer { "Auth::Bearer(access_token.to_string())" } else { "Auth::ApiKey" };
 
     let _ = writeln!(methods, "\n        let plan = RequestPlan {{");
     let _ = writeln!(methods, "            auth: {auth_expression},");
@@ -518,10 +454,7 @@ fn method_emit(methods: &mut String, plan: &MethodPlan) {
 }
 
 fn method_doc_emit(methods: &mut String, plan: &MethodPlan) {
-    assert!(
-        !plan.operation_id.is_empty(),
-        "operation id must not be empty"
-    );
+    assert!(!plan.operation_id.is_empty(), "operation id must not be empty");
 
     let fallback = format!("Calls the `{}` endpoint.", plan.operation_id);
 
@@ -564,36 +497,21 @@ fn signature_emit(methods: &mut String, plan: &MethodPlan) {
     let _ = writeln!(methods, "        route: {},", plan.route_type);
 
     for argument in &plan.arguments_path {
-        let _ = writeln!(
-            methods,
-            "        {}: {},",
-            argument.ident, argument.type_text
-        );
+        let _ = writeln!(methods, "        {}: {},", argument.ident, argument.type_text);
     }
 
     for argument in &plan.arguments_query_required {
-        let _ = writeln!(
-            methods,
-            "        {}: {},",
-            argument.ident, argument.type_text
-        );
+        let _ = writeln!(methods, "        {}: {},", argument.ident, argument.type_text);
     }
 
     if let Some(struct_name) = &plan.query_struct_name {
-        let lifetime = if plan.query_struct_lifetime {
-            "<'_>"
-        } else {
-            ""
-        };
+        let lifetime = if plan.query_struct_lifetime { "<'_>" } else { "" };
 
         let _ = writeln!(methods, "        query: &{struct_name}{lifetime},");
     } else {
         for argument in &plan.arguments_query_optional {
-            let _ = writeln!(
-                methods,
-                "        {}: Option<{}>,",
-                argument.ident, argument.type_text,
-            );
+            let _ =
+                writeln!(methods, "        {}: Option<{}>,", argument.ident, argument.type_text);
         }
     }
 
@@ -639,10 +557,7 @@ fn asserts_emit(methods: &mut String, plan: &MethodPlan) {
 
     let argument_count = 1 + plan.arguments_path.len() + plan.arguments_query_required.len();
 
-    assert!(
-        count as usize <= argument_count,
-        "emitted more asserts than arguments"
-    );
+    assert!(count as usize <= argument_count, "emitted more asserts than arguments");
 
     if count > 0 {
         methods.push('\n');
@@ -713,23 +628,13 @@ fn query_lines_emit(methods: &mut String, plan: &MethodPlan) {
     let mutable = if optional.is_empty() { "" } else { "mut " };
 
     if required.is_empty() {
-        let _ = write!(
-            methods,
-            "\n        let {mutable}query_pairs: Vec<(&'static str,"
-        );
-        let _ = writeln!(
-            methods,
-            " String)> = Vec::with_capacity({});",
-            optional.len()
-        );
+        let _ = write!(methods, "\n        let {mutable}query_pairs: Vec<(&'static str,");
+        let _ = writeln!(methods, " String)> = Vec::with_capacity({});", optional.len());
     } else {
         let mut pairs = Vec::with_capacity(required.len());
 
         for argument in required {
-            pairs.push(format!(
-                "({:?}, {}.to_string())",
-                argument.name_original, argument.ident,
-            ));
+            pairs.push(format!("({:?}, {}.to_string())", argument.name_original, argument.ident));
         }
 
         let _ = writeln!(
@@ -739,11 +644,7 @@ fn query_lines_emit(methods: &mut String, plan: &MethodPlan) {
         );
     }
 
-    let access_prefix = if plan.query_struct_name.is_some() {
-        "query."
-    } else {
-        ""
-    };
+    let access_prefix = if plan.query_struct_name.is_some() { "query." } else { "" };
 
     for argument in optional {
         let _ = writeln!(
@@ -801,10 +702,7 @@ fn type_of_response(operation: &Operation) -> anyhow::Result<String> {
     };
 
     let Some(media) = content.get("application/json") else {
-        anyhow::bail!(
-            "response missing application/json content: {}",
-            operation.id
-        );
+        anyhow::bail!("response missing application/json content: {}", operation.id);
     };
 
     response_type_text(&media.schema, &operation.id)
@@ -875,10 +773,7 @@ fn scalar_owned(schema: &SchemaObject, operation_id: &str) -> anyhow::Result<&'s
 }
 
 fn qualified_reference(reference: &str) -> anyhow::Result<String> {
-    assert!(
-        reference.starts_with(SCHEMA_PREFIX),
-        "unexpected reference shape: {reference}"
-    );
+    assert!(reference.starts_with(SCHEMA_PREFIX), "unexpected reference shape: {reference}");
 
     let schema_name = &reference[SCHEMA_PREFIX.len()..];
 
@@ -889,10 +784,7 @@ fn qualified_reference(reference: &str) -> anyhow::Result<String> {
     let module = naming::module_name(prefix);
     let struct_name = naming::struct_name(raw_name);
 
-    assert!(
-        !struct_name.is_empty(),
-        "struct name must not be empty: {reference}"
-    );
+    assert!(!struct_name.is_empty(), "struct name must not be empty: {reference}");
 
     Ok(format!("super::models::{module}::{struct_name}"))
 }

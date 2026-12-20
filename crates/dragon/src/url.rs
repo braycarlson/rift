@@ -68,14 +68,8 @@ pub(crate) fn cdragon_champion_summary_url(patch: &str) -> String {
 pub fn cdragon_file_url(patch: &str, file_path: &str) -> String {
     version_assert(patch);
     assert!(!file_path.is_empty(), "file_path must not be empty");
-    assert!(
-        file_path.len() <= PATH_LENGTH_MAX,
-        "file_path exceeds {PATH_LENGTH_MAX} bytes"
-    );
-    assert!(
-        file_path.starts_with('/'),
-        "file_path must start with '/': {file_path}"
-    );
+    assert!(file_path.len() <= PATH_LENGTH_MAX, "file_path exceeds {PATH_LENGTH_MAX} bytes");
+    assert!(file_path.starts_with('/'), "file_path must start with '/': {file_path}");
 
     format!("{HOST_CDRAGON}/{patch}{file_path}")
 }
@@ -83,10 +77,7 @@ pub fn cdragon_file_url(patch: &str, file_path: &str) -> String {
 #[must_use]
 pub fn champion_loading_url(champion_id: &str, skin_index: u16) -> String {
     champion_id_assert(champion_id);
-    assert!(
-        skin_index <= SKIN_INDEX_MAX,
-        "skin_index exceeds {SKIN_INDEX_MAX}"
-    );
+    assert!(skin_index <= SKIN_INDEX_MAX, "skin_index exceeds {SKIN_INDEX_MAX}");
 
     format!("{HOST_DDRAGON}/cdn/img/champion/loading/{champion_id}_{skin_index}.jpg")
 }
@@ -94,10 +85,7 @@ pub fn champion_loading_url(champion_id: &str, skin_index: u16) -> String {
 #[must_use]
 pub fn champion_splash_url(champion_id: &str, skin_index: u16) -> String {
     champion_id_assert(champion_id);
-    assert!(
-        skin_index <= SKIN_INDEX_MAX,
-        "skin_index exceeds {SKIN_INDEX_MAX}"
-    );
+    assert!(skin_index <= SKIN_INDEX_MAX, "skin_index exceeds {SKIN_INDEX_MAX}");
 
     format!("{HOST_DDRAGON}/cdn/img/champion/splash/{champion_id}_{skin_index}.jpg")
 }
@@ -158,14 +146,8 @@ pub fn profile_icon_url(version: &str, image_name: &str) -> String {
 #[must_use]
 pub fn rune_icon_url(icon_path: &str) -> String {
     assert!(!icon_path.is_empty(), "icon_path must not be empty");
-    assert!(
-        icon_path.len() <= PATH_LENGTH_MAX,
-        "icon_path exceeds {PATH_LENGTH_MAX} bytes"
-    );
-    assert!(
-        !icon_path.starts_with('/'),
-        "icon_path must be relative: {icon_path}"
-    );
+    assert!(icon_path.len() <= PATH_LENGTH_MAX, "icon_path exceeds {PATH_LENGTH_MAX} bytes");
+    assert!(!icon_path.starts_with('/'), "icon_path must be relative: {icon_path}");
 
     format!("{HOST_DDRAGON}/cdn/img/{icon_path}")
 }
@@ -196,22 +178,13 @@ fn image_name_assert(image_name: &str) {
         image_name.len() <= IMAGE_NAME_LENGTH_MAX,
         "image_name exceeds {IMAGE_NAME_LENGTH_MAX} bytes"
     );
-    assert!(
-        !image_name.contains('/'),
-        "image_name must not contain '/': {image_name}"
-    );
-    assert!(
-        image_name.contains('.'),
-        "image_name must have an extension: {image_name}"
-    );
+    assert!(!image_name.contains('/'), "image_name must not contain '/': {image_name}");
+    assert!(image_name.contains('.'), "image_name must have an extension: {image_name}");
 }
 
 fn region_assert(region: &str) {
     assert!(!region.is_empty(), "region must not be empty");
-    assert!(
-        region.len() <= REGION_LENGTH_MAX,
-        "region exceeds {REGION_LENGTH_MAX} bytes"
-    );
+    assert!(region.len() <= REGION_LENGTH_MAX, "region exceeds {REGION_LENGTH_MAX} bytes");
     assert!(
         region.chars().all(|c| c.is_ascii_alphanumeric()),
         "region must be ascii alphanumeric: {region}"
@@ -220,24 +193,16 @@ fn region_assert(region: &str) {
 
 fn language_assert(language: &str) {
     assert!(!language.is_empty(), "language must not be empty");
+    assert!(language.len() <= LANGUAGE_LENGTH_MAX, "language exceeds {LANGUAGE_LENGTH_MAX} bytes");
     assert!(
-        language.len() <= LANGUAGE_LENGTH_MAX,
-        "language exceeds {LANGUAGE_LENGTH_MAX} bytes"
-    );
-    assert!(
-        language
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || c == '_'),
+        language.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'),
         "language must be ascii alphanumeric or underscore: {language}"
     );
 }
 
 fn version_assert(version: &str) {
     assert!(!version.is_empty(), "version must not be empty");
-    assert!(
-        version.len() <= VERSION_LENGTH_MAX,
-        "version exceeds {VERSION_LENGTH_MAX} bytes"
-    );
+    assert!(version.len() <= VERSION_LENGTH_MAX, "version exceeds {VERSION_LENGTH_MAX} bytes");
     assert!(
         version.chars().all(|c| c.is_ascii_graphic() && c != '/'),
         "version must be ascii graphic without '/': {version}"

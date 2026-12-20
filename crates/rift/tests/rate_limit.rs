@@ -4,7 +4,12 @@ use std::time::Duration;
 use tokio::time::Instant;
 
 use rift::rate_limit::{
-    APP_SCOPE_ID, Bucket, LimiterSettings, RateHeaders, RateLimiter, bucket_update,
+    APP_SCOPE_ID,
+    Bucket,
+    LimiterSettings,
+    RateHeaders,
+    RateLimiter,
+    bucket_update,
     header_pairs_parse,
 };
 
@@ -51,10 +56,7 @@ fn header_pairs_parse_valid() {
 
     assert!(pairs.len() == 2, "expected two pairs: {pairs:?}");
     assert!(pairs[0] == (20, 1_000), "first pair mismatch: {pairs:?}");
-    assert!(
-        pairs[1] == (100, 120_000),
-        "second pair mismatch: {pairs:?}"
-    );
+    assert!(pairs[1] == (100, 120_000), "second pair mismatch: {pairs:?}");
 }
 
 #[test]
@@ -108,10 +110,7 @@ fn header_pairs_parse_overflow_skipped() {
 fn header_pairs_parse_section_count_bounded() {
     let pairs = header_pairs_parse("1:1,1:2,1:3,1:4,1:5,1:6,1:7,1:8,1:9,1:10,1:11,1:12");
 
-    assert!(
-        pairs.len() == 8,
-        "expected pair count capped at eight: {pairs:?}"
-    );
+    assert!(pairs.len() == 8, "expected pair count capped at eight: {pairs:?}");
     assert!(pairs[7] == (1, 8_000), "eighth pair mismatch: {pairs:?}");
 }
 
@@ -124,19 +123,10 @@ async fn bucket_update_creates_windows() {
     assert!(bucket.windows.len() == 2, "expected two windows");
     assert!(bucket.windows[0].limit == 2, "first window limit mismatch");
     assert!(bucket.windows[0].count == 1, "first window count mismatch");
-    assert!(
-        bucket.windows[0].duration_ms == 1_000,
-        "first window duration mismatch"
-    );
-    assert!(
-        bucket.windows[1].limit == 100,
-        "second window limit mismatch"
-    );
+    assert!(bucket.windows[0].duration_ms == 1_000, "first window duration mismatch");
+    assert!(bucket.windows[1].limit == 100, "second window limit mismatch");
     assert!(bucket.windows[1].count == 3, "second window count mismatch");
-    assert!(
-        bucket.windows[1].duration_ms == 120_000,
-        "second window duration mismatch"
-    );
+    assert!(bucket.windows[1].duration_ms == 120_000, "second window duration mismatch");
 }
 
 #[tokio::test(start_paused = true)]
@@ -162,14 +152,8 @@ async fn bucket_update_preserves_existing_window() {
     bucket_update(&mut bucket, "2:1", "1:1", &settings_plain());
 
     assert!(bucket.windows.len() == 1, "expected one window");
-    assert!(
-        bucket.windows[0].count == 2,
-        "count must keep local maximum"
-    );
-    assert!(
-        bucket.windows[0].started_at == started_before,
-        "window start must be preserved"
-    );
+    assert!(bucket.windows[0].count == 2, "count must keep local maximum");
+    assert!(bucket.windows[0].started_at == started_before, "window start must be preserved");
 }
 
 #[tokio::test(start_paused = true)]
@@ -178,10 +162,7 @@ async fn bucket_update_zero_limit_skipped() {
 
     bucket_update(&mut bucket, "0:1,3:10", "", &settings_plain());
 
-    assert!(
-        bucket.windows.len() == 1,
-        "zero limit window must be skipped"
-    );
+    assert!(bucket.windows.len() == 1, "zero limit window must be skipped");
     assert!(bucket.windows[0].limit == 3, "window limit mismatch");
 }
 
@@ -192,14 +173,8 @@ async fn bucket_update_malformed_leaves_windows() {
     bucket_update(&mut bucket, "2:1", "1:1", &settings_plain());
     bucket_update(&mut bucket, "garbage", "", &settings_plain());
 
-    assert!(
-        bucket.windows.len() == 1,
-        "windows must survive malformed header"
-    );
-    assert!(
-        bucket.windows[0].count == 1,
-        "count must survive malformed header"
-    );
+    assert!(bucket.windows.len() == 1, "windows must survive malformed header");
+    assert!(bucket.windows[0].count == 1, "count must survive malformed header");
 }
 
 #[tokio::test(start_paused = true)]
@@ -242,10 +217,7 @@ async fn acquire_unknown_bucket_immediate() {
 
     acquire(&limiter, "na1", "endpoint-a").await;
 
-    assert!(
-        before.elapsed() == Duration::ZERO,
-        "acquire must not wait without limits"
-    );
+    assert!(before.elapsed() == Duration::ZERO, "acquire must not wait without limits");
 
     let buckets = limiter.buckets.lock().await;
 
@@ -256,9 +228,7 @@ async fn acquire_unknown_bucket_immediate() {
 async fn acquire_blocks_on_exhausted_window() {
     let limiter = RateLimiter::new(settings_plain());
 
-    limiter
-        .update("na1", "endpoint-a", &headers_app("2:1", "0:1"))
-        .await;
+    limiter.update("na1", "endpoint-a", &headers_app("2:1", "0:1")).await;
 
     acquire(&limiter, "na1", "endpoint-a").await;
     acquire(&limiter, "na1", "endpoint-a").await;
@@ -269,23 +239,15 @@ async fn acquire_blocks_on_exhausted_window() {
 
     let elapsed = before.elapsed();
 
-    assert!(
-        elapsed >= Duration::from_secs(1),
-        "third acquire must wait: {elapsed:?}"
-    );
-    assert!(
-        elapsed < Duration::from_millis(1_100),
-        "wait must not exceed window: {elapsed:?}"
-    );
+    assert!(elapsed >= Duration::from_secs(1), "third acquire must wait: {elapsed:?}");
+    assert!(elapsed < Duration::from_millis(1_100), "wait must not exceed window: {elapsed:?}");
 }
 
 #[tokio::test(start_paused = true)]
 async fn acquire_after_expiry_immediate() {
     let limiter = RateLimiter::new(settings_plain());
 
-    limiter
-        .update("na1", "endpoint-a", &headers_app("2:1", "0:1"))
-        .await;
+    limiter.update("na1", "endpoint-a", &headers_app("2:1", "0:1")).await;
 
     acquire(&limiter, "na1", "endpoint-a").await;
     acquire(&limiter, "na1", "endpoint-a").await;
@@ -295,20 +257,14 @@ async fn acquire_after_expiry_immediate() {
 
     acquire(&limiter, "na1", "endpoint-a").await;
 
-    assert!(
-        before.elapsed() == Duration::ZERO,
-        "acquire after reset must not wait"
-    );
+    assert!(before.elapsed() == Duration::ZERO, "acquire after reset must not wait");
 
     let buckets = limiter.buckets.lock().await;
     let Some(bucket) = buckets.get(&("na1", APP_SCOPE_ID)) else {
         panic!("app bucket must exist");
     };
 
-    assert!(
-        bucket.windows[0].count == 2,
-        "window count mismatch after reset"
-    );
+    assert!(bucket.windows[0].count == 2, "window count mismatch after reset");
 }
 
 #[tokio::test(start_paused = true)]
@@ -332,14 +288,8 @@ async fn acquire_increments_all_scopes() {
         panic!("method bucket must exist");
     };
 
-    assert!(
-        app_bucket.windows[0].count == 1,
-        "app count must be incremented"
-    );
-    assert!(
-        method_bucket.windows[0].count == 1,
-        "method count must be incremented"
-    );
+    assert!(app_bucket.windows[0].count == 1, "app count must be incremented");
+    assert!(method_bucket.windows[0].count == 1, "method count must be incremented");
 }
 
 #[tokio::test(start_paused = true)]
@@ -358,10 +308,7 @@ async fn acquire_method_buckets_independent() {
 
     acquire(&limiter, "na1", "endpoint-b").await;
 
-    assert!(
-        before_b.elapsed() == Duration::ZERO,
-        "endpoint-b must not inherit endpoint-a limit"
-    );
+    assert!(before_b.elapsed() == Duration::ZERO, "endpoint-b must not inherit endpoint-a limit");
 
     let before_a = Instant::now();
 
@@ -377,9 +324,7 @@ async fn acquire_method_buckets_independent() {
 async fn update_adopts_server_count() {
     let limiter = RateLimiter::new(settings_plain());
 
-    limiter
-        .update("na1", "endpoint-a", &headers_app("10:120", "7:120"))
-        .await;
+    limiter.update("na1", "endpoint-a", &headers_app("10:120", "7:120")).await;
 
     let buckets = limiter.buckets.lock().await;
     let Some(bucket) = buckets.get(&("na1", APP_SCOPE_ID)) else {
@@ -394,9 +339,7 @@ async fn update_adopts_server_count() {
 async fn acquire_spread_paces_requests() {
     let limiter = RateLimiter::new(LimiterSettings::new(250, 0, 1_000));
 
-    limiter
-        .update("na1", "endpoint-a", &headers_app("20:1", "0:1"))
-        .await;
+    limiter.update("na1", "endpoint-a", &headers_app("20:1", "0:1")).await;
 
     for _ in 0..5 {
         acquire(&limiter, "na1", "endpoint-a").await;
@@ -424,9 +367,7 @@ async fn acquire_shared_limiter_counts_combine() {
     let handle_a = Arc::clone(&limiter);
     let handle_b = Arc::clone(&limiter);
 
-    handle_a
-        .update("na1", "endpoint-a", &headers_app("2:1", "0:1"))
-        .await;
+    handle_a.update("na1", "endpoint-a", &headers_app("2:1", "0:1")).await;
 
     acquire(&handle_a, "na1", "endpoint-a").await;
     acquire(&handle_b, "na1", "endpoint-a").await;

@@ -21,10 +21,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("         .token_exchange(client_id, client_secret, code, redirect_uri)");
     println!("         .await?;");
 
-    let (Ok(client_secret), Ok(code)) = (
-        std::env::var("RSO_CLIENT_SECRET"),
-        std::env::var("RSO_CODE"),
-    ) else {
+    let (Ok(client_secret), Ok(code)) =
+        (std::env::var("RSO_CLIENT_SECRET"), std::env::var("RSO_CODE"))
+    else {
         println!();
         println!("(set RSO_CLIENT_SECRET and RSO_CODE to perform a live exchange)");
         return Ok(());
@@ -32,9 +31,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let rso = RsoClient::new()?;
 
-    let tokens = rso
-        .token_exchange(&client_id, &client_secret, &code, &redirect_uri)
-        .await?;
+    let tokens = rso.token_exchange(&client_id, &client_secret, &code, &redirect_uri).await?;
 
     println!();
     println!("access token expires in {} seconds", tokens.expires_in);

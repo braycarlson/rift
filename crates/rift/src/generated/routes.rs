@@ -289,15 +289,8 @@ pub enum ValPlatformRoute {
 
 impl ValPlatformRoute {
     /// Every routing value, in declaration order.
-    pub const ALL: [ValPlatformRoute; 7] = [
-        Self::Ap,
-        Self::Br,
-        Self::Esports,
-        Self::Eu,
-        Self::Kr,
-        Self::Latam,
-        Self::Na,
-    ];
+    pub const ALL: [ValPlatformRoute; 7] =
+        [Self::Ap, Self::Br, Self::Esports, Self::Eu, Self::Kr, Self::Latam, Self::Na];
 
     /// The lowercase token used in the API host, e.g. `"na1"`.
     pub const fn as_str(self) -> &'static str {

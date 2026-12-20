@@ -166,10 +166,7 @@ impl FromStr for Locale {
             index += 1;
         }
 
-        assert!(
-            index == Locale::ALL.len(),
-            "scan must cover the full locale table"
-        );
+        assert!(index == Locale::ALL.len(), "scan must cover the full locale table");
 
         Err(LocaleParseError)
     }

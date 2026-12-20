@@ -62,14 +62,9 @@ impl RiotApiConfig {
     #[must_use]
     pub fn new(api_key: String) -> RiotApiConfig {
         assert!(!api_key.is_empty(), "api_key must not be empty");
+        assert!(api_key.len() <= API_KEY_LENGTH_MAX, "api_key exceeds {API_KEY_LENGTH_MAX} bytes");
         assert!(
-            api_key.len() <= API_KEY_LENGTH_MAX,
-            "api_key exceeds {API_KEY_LENGTH_MAX} bytes"
-        );
-        assert!(
-            api_key
-                .chars()
-                .all(|character| character.is_ascii_graphic()),
+            api_key.chars().all(|character| character.is_ascii_graphic()),
             "api_key must be printable ascii",
         );
         assert!(

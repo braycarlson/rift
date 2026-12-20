@@ -6,8 +6,14 @@ use crate::cache::DragonCache;
 use crate::config::{self, DragonApiConfig};
 use crate::error::Error;
 use crate::models::{
-    CDragonChampionSummary, ChampionDetailFile, ChampionsFile, ItemsFile, ProfileIconsFile, Realm,
-    RuneTree, SummonerSpellsFile,
+    CDragonChampionSummary,
+    ChampionDetailFile,
+    ChampionsFile,
+    ItemsFile,
+    ProfileIconsFile,
+    Realm,
+    RuneTree,
+    SummonerSpellsFile,
 };
 use crate::url;
 
@@ -49,11 +55,7 @@ impl DragonApi {
 
         let cache = config.cache_enabled.then(DragonCache::new);
 
-        Ok(DragonApi {
-            cache,
-            client,
-            config,
-        })
+        Ok(DragonApi { cache, client, config })
     }
 
     pub async fn cdragon_champion_summary_fetch(
@@ -131,10 +133,7 @@ impl DragonApi {
     pub async fn version_latest_fetch(&self) -> Result<String, Error> {
         let versions = self.versions_fetch().await?;
 
-        let latest = versions
-            .into_iter()
-            .next()
-            .ok_or_else(Error::versions_empty)?;
+        let latest = versions.into_iter().next().ok_or_else(Error::versions_empty)?;
 
         assert!(!latest.is_empty(), "latest version must not be empty");
 
@@ -229,10 +228,7 @@ impl DragonApi {
             // The body size is network-controlled data, so an oversized asset
             // is an operating error rather than a crash.
             if body.len() > RESPONSE_BYTES_MAX {
-                return Err(Fetch::Terminal(Error::response_too_large(
-                    resource_id,
-                    body.len(),
-                )));
+                return Err(Fetch::Terminal(Error::response_too_large(resource_id, body.len())));
             }
 
             return Ok(body);
@@ -243,10 +239,7 @@ impl DragonApi {
         }
 
         if !matches!(status, 429 | 500 | 502 | 503 | 504) {
-            return Err(Fetch::Terminal(Error::status_unexpected(
-                resource_id,
-                status,
-            )));
+            return Err(Fetch::Terminal(Error::status_unexpected(resource_id, status)));
         }
 
         Err(Fetch::Retriable { retry_after })
@@ -262,13 +255,7 @@ fn fetch_transport(error: reqwest::Error) -> Fetch {
 }
 
 fn retry_after_duration(headers: &reqwest::header::HeaderMap) -> Option<Duration> {
-    let seconds = headers
-        .get("retry-after")?
-        .to_str()
-        .ok()?
-        .trim()
-        .parse::<u64>()
-        .ok()?;
+    let seconds = headers.get("retry-after")?.to_str().ok()?.trim().parse::<u64>().ok()?;
 
     Some(Duration::from_secs(seconds.min(RETRY_AFTER_S_MAX)))
 }

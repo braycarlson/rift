@@ -9,17 +9,11 @@ pub enum Error {
     #[error("resource not found for {resource_id}")]
     NotFound { resource_id: &'static str },
     #[error("response for {resource_id} exceeds size limit: {len} bytes")]
-    ResponseTooLarge {
-        resource_id: &'static str,
-        len: usize,
-    },
+    ResponseTooLarge { resource_id: &'static str, len: usize },
     #[error("retries exhausted for {resource_id}")]
     RetriesExhausted { resource_id: &'static str },
     #[error("status {status} for {resource_id}")]
-    Status {
-        resource_id: &'static str,
-        status: u16,
-    },
+    Status { resource_id: &'static str, status: u16 },
     #[error("transport failed: {0}")]
     Transport(#[from] reqwest::Error),
     #[error("version list is empty")]
@@ -30,10 +24,7 @@ impl Error {
     #[cold]
     #[inline(never)]
     pub(crate) fn deserialize(resource_id: &'static str, source: serde_json::Error) -> Error {
-        Error::Deserialize {
-            resource_id,
-            source,
-        }
+        Error::Deserialize { resource_id, source }
     }
 
     #[cold]
@@ -57,10 +48,7 @@ impl Error {
     #[cold]
     #[inline(never)]
     pub(crate) fn status_unexpected(resource_id: &'static str, status: u16) -> Error {
-        Error::Status {
-            resource_id,
-            status,
-        }
+        Error::Status { resource_id, status }
     }
 
     #[cold]

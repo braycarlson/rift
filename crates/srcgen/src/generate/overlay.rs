@@ -63,10 +63,7 @@ pub fn overlays_apply(open_api: &mut OpenApi, spec_manual_directory: &Path) -> a
 
 fn overlay_paths_collect(spec_manual_directory: &Path) -> anyhow::Result<Vec<std::path::PathBuf>> {
     let entries = fs::read_dir(spec_manual_directory).with_context(|| {
-        format!(
-            "overlay directory read failed: {}",
-            spec_manual_directory.display()
-        )
+        format!("overlay directory read failed: {}", spec_manual_directory.display())
     })?;
 
     let mut file_paths = Vec::with_capacity(OVERLAY_FILE_COUNT_MAX as usize);
@@ -82,9 +79,8 @@ fn overlay_paths_collect(spec_manual_directory: &Path) -> anyhow::Result<Vec<std
 
         let path = entry?.path();
 
-        let is_json = path
-            .extension()
-            .is_some_and(|extension| extension.eq_ignore_ascii_case("json"));
+        let is_json =
+            path.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("json"));
 
         if is_json {
             file_paths.push(path);
@@ -104,11 +100,7 @@ fn overlay_paths_collect(spec_manual_directory: &Path) -> anyhow::Result<Vec<std
 fn overlay_merge(open_api: &mut OpenApi, overlay: Overlay) {
     map_merge(&mut open_api.paths, overlay.paths, "path");
 
-    map_merge(
-        &mut open_api.components.schemas,
-        overlay.components.schemas,
-        "schema",
-    );
+    map_merge(&mut open_api.components.schemas, overlay.components.schemas, "schema");
 }
 
 fn map_merge<V>(base: &mut BTreeMap<String, V>, extra: BTreeMap<String, V>, kind: &str) {
@@ -121,10 +113,7 @@ fn map_merge<V>(base: &mut BTreeMap<String, V>, extra: BTreeMap<String, V>, kind
             iterations <= OVERLAY_ENTRY_COUNT_MAX,
             "overlay {kind} entry count exceeds {OVERLAY_ENTRY_COUNT_MAX}"
         );
-        assert!(
-            !base.contains_key(&key),
-            "overlay {kind} collides with existing: {key}"
-        );
+        assert!(!base.contains_key(&key), "overlay {kind} collides with existing: {key}");
 
         base.insert(key, value);
     }

@@ -68,8 +68,7 @@ impl LiveClient {
     /// Returns an error if the game client is unreachable or the response
     /// cannot be parsed.
     pub async fn all_game_data(&self) -> Result<AllGameData, Error> {
-        self.get("live-client.allGameData", "/liveclientdata/allgamedata")
-            .await
+        self.get("live-client.allGameData", "/liveclientdata/allgamedata").await
     }
 
     /// Fetches the local player's live state.
@@ -79,8 +78,7 @@ impl LiveClient {
     /// Returns an error if the game client is unreachable or the response
     /// cannot be parsed.
     pub async fn active_player(&self) -> Result<ActivePlayer, Error> {
-        self.get("live-client.activePlayer", "/liveclientdata/activeplayer")
-            .await
+        self.get("live-client.activePlayer", "/liveclientdata/activeplayer").await
     }
 
     /// Fetches every player in the game.
@@ -90,8 +88,7 @@ impl LiveClient {
     /// Returns an error if the game client is unreachable or the response
     /// cannot be parsed.
     pub async fn player_list(&self) -> Result<Vec<Player>, Error> {
-        self.get("live-client.playerList", "/liveclientdata/playerlist")
-            .await
+        self.get("live-client.playerList", "/liveclientdata/playerlist").await
     }
 
     /// Fetches the match event log.
@@ -101,8 +98,7 @@ impl LiveClient {
     /// Returns an error if the game client is unreachable or the response
     /// cannot be parsed.
     pub async fn event_data(&self) -> Result<EventData, Error> {
-        self.get("live-client.eventData", "/liveclientdata/eventdata")
-            .await
+        self.get("live-client.eventData", "/liveclientdata/eventdata").await
     }
 
     /// Fetches match-wide statistics.
@@ -112,8 +108,7 @@ impl LiveClient {
     /// Returns an error if the game client is unreachable or the response
     /// cannot be parsed.
     pub async fn game_stats(&self) -> Result<GameStats, Error> {
-        self.get("live-client.gameStats", "/liveclientdata/gamestats")
-            .await
+        self.get("live-client.gameStats", "/liveclientdata/gamestats").await
     }
 
     #[doc(hidden)]

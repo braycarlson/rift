@@ -5,11 +5,8 @@ use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, utf8_percent_encode};
 use crate::error::Error;
 
 const AUTHORIZE_URL_BASE: &str = "https://auth.riotgames.com/authorize";
-const RSO_QUERY_SET: &AsciiSet = &NON_ALPHANUMERIC
-    .remove(b'-')
-    .remove(b'.')
-    .remove(b'_')
-    .remove(b'~');
+const RSO_QUERY_SET: &AsciiSet =
+    &NON_ALPHANUMERIC.remove(b'-').remove(b'.').remove(b'_').remove(b'~');
 #[doc(hidden)]
 pub const SCOPE_COUNT_MAX: usize = 32;
 const TIMEOUT_MS: u64 = 10_000;
@@ -73,11 +70,8 @@ impl RsoClient {
         assert!(!code.is_empty(), "code must not be empty");
         assert!(!redirect_uri.is_empty(), "redirect_uri must not be empty");
 
-        let form = [
-            ("grant_type", "authorization_code"),
-            ("code", code),
-            ("redirect_uri", redirect_uri),
-        ];
+        let form =
+            [("grant_type", "authorization_code"), ("code", code), ("redirect_uri", redirect_uri)];
 
         self.token_request(client_id, client_secret, &form).await
     }
@@ -97,10 +91,7 @@ impl RsoClient {
         assert!(!client_id.is_empty(), "client_id must not be empty");
         assert!(!refresh_token.is_empty(), "refresh_token must not be empty");
 
-        let form = [
-            ("grant_type", "refresh_token"),
-            ("refresh_token", refresh_token),
-        ];
+        let form = [("grant_type", "refresh_token"), ("refresh_token", refresh_token)];
 
         self.token_request(client_id, client_secret, &form).await
     }
@@ -147,10 +138,7 @@ pub fn authorize_url(client_id: &str, redirect_uri: &str, scopes: &[&str]) -> St
     assert!(!client_id.is_empty(), "client_id must not be empty");
     assert!(!redirect_uri.is_empty(), "redirect_uri must not be empty");
     assert!(!scopes.is_empty(), "scopes must not be empty");
-    assert!(
-        scopes.len() <= SCOPE_COUNT_MAX,
-        "scope count exceeds {SCOPE_COUNT_MAX}"
-    );
+    assert!(scopes.len() <= SCOPE_COUNT_MAX, "scope count exceeds {SCOPE_COUNT_MAX}");
 
     let scope = scopes.join(" ");
 

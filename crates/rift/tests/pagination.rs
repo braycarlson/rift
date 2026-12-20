@@ -14,12 +14,7 @@ async fn match_ids_all_bounds_request() {
     let query = MatchV5GetMatchIdsByPuuidQuery::default();
 
     let _ = api
-        .match_v5_match_ids_all(
-            RegionalRoute::Americas,
-            "puuid",
-            &query,
-            MATCH_IDS_ALL_MAX + 1,
-        )
+        .match_v5_match_ids_all(RegionalRoute::Americas, "puuid", &query, MATCH_IDS_ALL_MAX + 1)
         .await;
 }
 

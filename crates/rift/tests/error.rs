@@ -18,10 +18,7 @@ fn status_message_parses_riot_shape() {
     let raw = br#"{"status":{"message":"Forbidden","status_code":403}}"#;
     let error = Error::status("endpoint-a", 403, raw, None);
 
-    assert!(
-        error.status_message().as_deref() == Some("Forbidden"),
-        "message must parse"
-    );
+    assert!(error.status_message().as_deref() == Some("Forbidden"), "message must parse");
 }
 
 #[test]
@@ -47,8 +44,5 @@ fn status_code_reads_variants() {
 
     assert!(status.status_code() == Some(429), "status code mismatch");
     assert!(exhausted.status_code() == Some(500), "last status mismatch");
-    assert!(
-        Error::not_found("endpoint-a").status_code().is_none(),
-        "not found has no status code"
-    );
+    assert!(Error::not_found("endpoint-a").status_code().is_none(), "not found has no status code");
 }

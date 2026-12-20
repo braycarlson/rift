@@ -4,28 +4,15 @@ use rift::rso::{SCOPE_COUNT_MAX, authorize_url};
 
 #[test]
 fn authorize_url_encodes_parameters() {
-    let url = authorize_url(
-        "rift-client",
-        "https://app.example/callback",
-        &["openid", "cpid"],
-    );
+    let url = authorize_url("rift-client", "https://app.example/callback", &["openid", "cpid"]);
 
-    assert!(
-        url.contains("client_id=rift-client"),
-        "client id must appear: {url}"
-    );
+    assert!(url.contains("client_id=rift-client"), "client id must appear: {url}");
     assert!(
         url.contains("redirect_uri=https%3A%2F%2Fapp.example%2Fcallback"),
         "redirect uri must be encoded: {url}"
     );
-    assert!(
-        url.contains("scope=openid%20cpid"),
-        "scopes must be space-joined and encoded: {url}"
-    );
-    assert!(
-        url.contains("response_type=code"),
-        "must request the code grant: {url}"
-    );
+    assert!(url.contains("scope=openid%20cpid"), "scopes must be space-joined and encoded: {url}");
+    assert!(url.contains("response_type=code"), "must request the code grant: {url}");
 }
 
 #[test]

@@ -122,10 +122,7 @@ impl Error {
     #[cold]
     #[inline(never)]
     pub(crate) fn deserialize(endpoint_id: &'static str, source: serde_json::Error) -> Error {
-        Error::Deserialize {
-            endpoint_id,
-            source,
-        }
+        Error::Deserialize { endpoint_id, source }
     }
 
     #[doc(hidden)]
@@ -147,10 +144,7 @@ impl Error {
     #[cold]
     #[inline(never)]
     pub fn retries_exhausted(endpoint_id: &'static str, status_last: u16) -> Error {
-        Error::RetriesExhausted {
-            endpoint_id,
-            status_last,
-        }
+        Error::RetriesExhausted { endpoint_id, status_last }
     }
 
     #[doc(hidden)]
@@ -164,19 +158,11 @@ impl Error {
         retry_after: Option<Duration>,
     ) -> Error {
         assert!(!endpoint_id.is_empty(), "endpoint id must not be empty");
-        assert!(
-            (100..600).contains(&status),
-            "status must be a valid HTTP status: {status}"
-        );
+        assert!((100..600).contains(&status), "status must be a valid HTTP status: {status}");
 
         let body = body_snippet(body_raw);
 
-        Error::Status {
-            body,
-            endpoint_id,
-            retry_after,
-            status,
-        }
+        Error::Status { body, endpoint_id, retry_after, status }
     }
 }
 

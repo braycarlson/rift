@@ -53,11 +53,7 @@ impl LimiterSettings {
             "duration_overhead_ms exceeds {DURATION_OVERHEAD_MS_MAX}"
         );
 
-        LimiterSettings {
-            burst_permille,
-            duration_overhead_ms,
-            usage_permille,
-        }
+        LimiterSettings { burst_permille, duration_overhead_ms, usage_permille }
     }
 }
 
@@ -105,10 +101,7 @@ impl RateLimiter {
     /// Creates an empty limiter with the given [`LimiterSettings`].
     #[must_use]
     pub fn new(settings: LimiterSettings) -> RateLimiter {
-        RateLimiter {
-            buckets: Mutex::new(FxHashMap::default()),
-            settings,
-        }
+        RateLimiter { buckets: Mutex::new(FxHashMap::default()), settings }
     }
 
     /// Wraps a fresh limiter with default settings in an [`Arc`] for sharing.
@@ -133,8 +126,7 @@ impl RateLimiter {
 
     async fn acquire_try(&self, keys: &[BucketKey; 2]) -> (u64, &'static str) {
         debug_assert!(
-            keys.iter()
-                .all(|(route, scope)| !route.is_empty() && !scope.is_empty()),
+            keys.iter().all(|(route, scope)| !route.is_empty() && !scope.is_empty()),
             "bucket keys must be populated"
         );
 
@@ -189,10 +181,7 @@ impl RateLimiter {
             }
         }
 
-        debug_assert!(
-            (wait_ms == 0) == scope.is_empty(),
-            "wait_ms and scope must agree"
-        );
+        debug_assert!((wait_ms == 0) == scope.is_empty(), "wait_ms and scope must agree");
 
         (wait_ms, scope)
     }
@@ -209,10 +198,7 @@ impl RateLimiter {
 
         let mut buckets = self.buckets.lock().await;
 
-        assert!(
-            buckets.len() <= BUCKET_COUNT_MAX,
-            "bucket count exceeds {BUCKET_COUNT_MAX}"
-        );
+        assert!(buckets.len() <= BUCKET_COUNT_MAX, "bucket count exceeds {BUCKET_COUNT_MAX}");
 
         if let Some(limits) = headers.app_limit {
             let counts = headers.app_count.unwrap_or("");
@@ -281,21 +267,11 @@ pub fn bucket_update(
             let limit_burst = permille_scale(limit_effective, settings.burst_permille);
             let duration_burst = duration_scale(duration_effective, settings.burst_permille);
 
-            window_carry(
-                &mut windows,
-                &bucket.windows,
-                now,
-                limit_burst,
-                duration_burst,
-                0,
-            );
+            window_carry(&mut windows, &bucket.windows, now, limit_burst, duration_burst, 0);
         }
     }
 
-    assert!(
-        windows.len() <= WINDOW_COUNT_MAX,
-        "window count exceeds {WINDOW_COUNT_MAX}"
-    );
+    assert!(windows.len() <= WINDOW_COUNT_MAX, "window count exceeds {WINDOW_COUNT_MAX}");
 
     bucket.windows = windows;
 }
@@ -311,55 +287,36 @@ fn window_carry(
     assert!(limit >= 1, "effective limit must be positive");
     assert!(duration_ms >= 1, "effective duration must be positive");
 
-    let (count, started_at) = match previous
-        .iter()
-        .find(|window| window.duration_ms == duration_ms)
+    let (count, started_at) = match previous.iter().find(|window| window.duration_ms == duration_ms)
     {
         Some(window) => (window.count.max(count_server), window.started_at),
         None => (count_server, now),
     };
 
-    windows.push(Window {
-        count,
-        duration_ms,
-        limit,
-        started_at,
-    });
+    windows.push(Window { count, duration_ms, limit, started_at });
 }
 
 fn permille_scale(value: u32, permille: u16) -> u32 {
     assert!(permille >= PERMILLE_MIN, "permille must be positive");
-    assert!(
-        permille <= PERMILLE_MAX,
-        "permille must not exceed {PERMILLE_MAX}"
-    );
+    assert!(permille <= PERMILLE_MAX, "permille must not exceed {PERMILLE_MAX}");
 
     let scaled = u64::from(value) * u64::from(permille) / u64::from(PERMILLE_MAX);
     let clamped = scaled.min(u64::from(u32::MAX));
     let result = u32::try_from(clamped).unwrap_or(u32::MAX).max(1);
 
-    assert!(
-        result <= value.max(1),
-        "scaled value must not exceed the input"
-    );
+    assert!(result <= value.max(1), "scaled value must not exceed the input");
 
     result
 }
 
 fn duration_scale(duration_ms: u64, permille: u16) -> u64 {
     assert!(permille >= PERMILLE_MIN, "permille must be positive");
-    assert!(
-        permille <= PERMILLE_MAX,
-        "permille must not exceed {PERMILLE_MAX}"
-    );
+    assert!(permille <= PERMILLE_MAX, "permille must not exceed {PERMILLE_MAX}");
 
     let scaled = duration_ms.saturating_mul(u64::from(permille)) / u64::from(PERMILLE_MAX);
     let result = scaled.max(1);
 
-    assert!(
-        result <= duration_ms.max(1),
-        "scaled duration must not exceed the input"
-    );
+    assert!(result <= duration_ms.max(1), "scaled duration must not exceed the input");
 
     result
 }

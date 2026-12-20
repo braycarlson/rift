@@ -15,10 +15,7 @@ const SCHEMA_PREFIX: &str = "#/components/schemas/";
 
 pub fn models_generate(schemas: &BTreeMap<String, SchemaObject>) -> anyhow::Result<String> {
     assert!(!schemas.is_empty(), "schemas must not be empty");
-    assert!(
-        schemas.len() <= SCHEMA_COUNT_MAX as usize,
-        "schema count exceeds {SCHEMA_COUNT_MAX}"
-    );
+    assert!(schemas.len() <= SCHEMA_COUNT_MAX as usize, "schema count exceeds {SCHEMA_COUNT_MAX}");
 
     let modules = modules_group(schemas)?;
     let mut output = String::with_capacity(OUTPUT_CAPACITY);
@@ -31,18 +28,12 @@ pub fn models_generate(schemas: &BTreeMap<String, SchemaObject>) -> anyhow::Resu
     for (module_name, structs) in &modules {
         iterations += 1;
 
-        assert!(
-            iterations <= MODULE_COUNT_MAX,
-            "module count exceeds {MODULE_COUNT_MAX}"
-        );
+        assert!(iterations <= MODULE_COUNT_MAX, "module count exceeds {MODULE_COUNT_MAX}");
 
         let group = module_name.replace('_', "-");
 
         output.push('\n');
-        let _ = writeln!(
-            output,
-            "/// Data-transfer objects for the `{group}` endpoint group."
-        );
+        let _ = writeln!(output, "/// Data-transfer objects for the `{group}` endpoint group.");
         let _ = writeln!(output, "pub mod {module_name} {{");
 
         let mut struct_iterations: u32 = 0;
@@ -61,10 +52,7 @@ pub fn models_generate(schemas: &BTreeMap<String, SchemaObject>) -> anyhow::Resu
         output.push_str("}\n");
     }
 
-    assert!(
-        output.contains("pub struct"),
-        "models output must contain structs"
-    );
+    assert!(output.contains("pub struct"), "models output must contain structs");
 
     Ok(output)
 }
@@ -78,10 +66,7 @@ fn modules_group(
     for (schema_name, schema) in schemas {
         iterations += 1;
 
-        assert!(
-            iterations <= SCHEMA_COUNT_MAX,
-            "schema count exceeds {SCHEMA_COUNT_MAX}"
-        );
+        assert!(iterations <= SCHEMA_COUNT_MAX, "schema count exceeds {SCHEMA_COUNT_MAX}");
 
         if schema_name == "Error" {
             continue;
@@ -94,10 +79,7 @@ fn modules_group(
         let module_name = naming::module_name(prefix);
         let struct_name = naming::struct_name(raw_name);
 
-        modules
-            .entry(module_name)
-            .or_default()
-            .push((struct_name, schema));
+        modules.entry(module_name).or_default().push((struct_name, schema));
     }
 
     assert!(!modules.is_empty(), "modules must not be empty");
@@ -111,10 +93,7 @@ fn struct_emit(
     struct_name: &str,
     schema: &SchemaObject,
 ) -> anyhow::Result<()> {
-    assert!(
-        schema.type_name.as_deref() == Some("object"),
-        "schema must be object: {struct_name}"
-    );
+    assert!(schema.type_name.as_deref() == Some("object"), "schema must be object: {struct_name}");
 
     let Some(properties) = &schema.properties else {
         anyhow::bail!("schema missing properties: {struct_name}");
@@ -125,23 +104,13 @@ fn struct_emit(
         "field count exceeds {FIELD_COUNT_MAX}: {struct_name}",
     );
 
-    let required: BTreeSet<&str> = schema
-        .required
-        .iter()
-        .flatten()
-        .map(String::as_str)
-        .collect();
+    let required: BTreeSet<&str> = schema.required.iter().flatten().map(String::as_str).collect();
     let mut used_names: BTreeSet<String> = BTreeSet::new();
     let struct_fallback = format!("The `{struct_name}` object.");
 
     output.push('\n');
 
-    docs::doc_emit_or(
-        output,
-        "    ",
-        schema.description.as_deref(),
-        &struct_fallback,
-    );
+    docs::doc_emit_or(output, "    ", schema.description.as_deref(), &struct_fallback);
 
     output
         .push_str("    #[derive(Clone, Debug, PartialEq, serde::Deserialize, serde::Serialize)]\n");
@@ -156,10 +125,7 @@ fn struct_emit(
     for (property_name, property) in fields {
         iterations += 1;
 
-        assert!(
-            iterations <= FIELD_COUNT_MAX,
-            "field count exceeds {FIELD_COUNT_MAX}"
-        );
+        assert!(iterations <= FIELD_COUNT_MAX, "field count exceeds {FIELD_COUNT_MAX}");
 
         let property_required = required.contains(property_name.as_str());
 
@@ -197,12 +163,7 @@ fn field_emit(
 
     let field_fallback = format!("`{property_name}`.");
 
-    docs::doc_emit_or(
-        output,
-        "        ",
-        property.description.as_deref(),
-        &field_fallback,
-    );
+    docs::doc_emit_or(output, "        ", property.description.as_deref(), &field_fallback);
 
     let mut attributes: Vec<String> = Vec::with_capacity(2);
 
@@ -219,16 +180,9 @@ fn field_emit(
     }
 
     let type_base = type_of_property(module_name, property_name, property)?;
-    let type_full = if required {
-        type_base
-    } else {
-        format!("Option<{type_base}>")
-    };
+    let type_full = if required { type_base } else { format!("Option<{type_base}>") };
 
-    assert!(
-        !type_full.is_empty(),
-        "field type must not be empty: {property_name}"
-    );
+    assert!(!type_full.is_empty(), "field type must not be empty: {property_name}");
 
     let _ = writeln!(output, "        pub {ident}: {type_full},");
 
@@ -277,10 +231,7 @@ fn type_of_property(
                 anyhow::bail!("array property missing items: {property_name}");
             };
 
-            Ok(format!(
-                "Vec<{}>",
-                type_of_item(module_name, property_name, items)?
-            ))
+            Ok(format!("Vec<{}>", type_of_item(module_name, property_name, items)?))
         }
         Some("object") => type_of_object(module_name, property_name, property),
         Some(_) => Ok(type_of_scalar(property)?.to_string()),
@@ -322,19 +273,13 @@ fn type_of_map_value(
     }
 
     if let Some(inner) = &schema.additional_properties {
-        assert!(
-            inner.reference.is_none(),
-            "nested map value must be scalar: {property_name}"
-        );
+        assert!(inner.reference.is_none(), "nested map value must be scalar: {property_name}");
         assert!(
             inner.additional_properties.is_none(),
             "nested map depth exceeds one: {property_name}",
         );
 
-        return Ok(format!(
-            "rustc_hash::FxHashMap<String, {}>",
-            type_of_scalar(inner)?
-        ));
+        return Ok(format!("rustc_hash::FxHashMap<String, {}>", type_of_scalar(inner)?));
     }
 
     Ok(type_of_scalar(schema)?.to_string())
@@ -349,14 +294,8 @@ fn type_of_item(
         return type_of_reference(module_name, reference);
     }
 
-    assert!(
-        items.additional_properties.is_none(),
-        "array of maps is unsupported: {property_name}"
-    );
-    assert!(
-        items.items.is_none(),
-        "array of arrays is unsupported: {property_name}"
-    );
+    assert!(items.additional_properties.is_none(), "array of maps is unsupported: {property_name}");
+    assert!(items.items.is_none(), "array of arrays is unsupported: {property_name}");
 
     Ok(type_of_scalar(items)?.to_string())
 }
@@ -377,10 +316,7 @@ fn type_of_scalar(schema: &SchemaObject) -> anyhow::Result<&'static str> {
 }
 
 fn type_of_reference(module_name: &str, reference: &str) -> anyhow::Result<String> {
-    assert!(
-        reference.starts_with(SCHEMA_PREFIX),
-        "unexpected reference shape: {reference}"
-    );
+    assert!(reference.starts_with(SCHEMA_PREFIX), "unexpected reference shape: {reference}");
 
     let schema_name = &reference[SCHEMA_PREFIX.len()..];
 

@@ -10,10 +10,7 @@ const TRAILING_PUNCTUATION: [char; 7] = ['.', ',', ')', ';', ':', '!', '?'];
 const WORD_COUNT_MAX: u32 = 4_096;
 
 pub fn doc_emit(output: &mut String, indent: &str, text: &str) {
-    assert!(
-        indent.len() <= INDENT_WIDTH_MAX,
-        "indent must be reasonable width"
-    );
+    assert!(indent.len() <= INDENT_WIDTH_MAX, "indent must be reasonable width");
 
     let trimmed = text.trim();
 
@@ -21,10 +18,7 @@ pub fn doc_emit(output: &mut String, indent: &str, text: &str) {
         return;
     }
 
-    assert!(
-        trimmed.len() <= TEXT_BYTES_MAX,
-        "doc text exceeds {TEXT_BYTES_MAX} bytes"
-    );
+    assert!(trimmed.len() <= TEXT_BYTES_MAX, "doc text exceeds {TEXT_BYTES_MAX} bytes");
 
     let sanitized = sanitize(trimmed);
     let mut lines: u32 = 0;
@@ -51,14 +45,9 @@ pub fn doc_emit(output: &mut String, indent: &str, text: &str) {
 
 fn line_emit_wrapped(output: &mut String, indent: &str, line: &str) {
     assert!(!line.is_empty(), "line must not be empty");
-    assert!(
-        indent.len() < DOC_WIDTH_MAX,
-        "indent must leave room for content"
-    );
+    assert!(indent.len() < DOC_WIDTH_MAX, "indent must leave room for content");
 
-    let width_content_max = DOC_WIDTH_MAX
-        .saturating_sub(indent.len() + DOC_PREFIX_WIDTH)
-        .max(1);
+    let width_content_max = DOC_WIDTH_MAX.saturating_sub(indent.len() + DOC_PREFIX_WIDTH).max(1);
 
     let mut current = String::with_capacity(width_content_max);
     let mut words: u32 = 0;
@@ -66,10 +55,7 @@ fn line_emit_wrapped(output: &mut String, indent: &str, line: &str) {
     for word in line.split_whitespace() {
         words += 1;
 
-        assert!(
-            words <= WORD_COUNT_MAX,
-            "word count exceeds {WORD_COUNT_MAX}"
-        );
+        assert!(words <= WORD_COUNT_MAX, "word count exceeds {WORD_COUNT_MAX}");
 
         if current.is_empty() {
             current.push_str(word);
@@ -181,10 +167,7 @@ fn urls_wrap(text: &str) -> String {
         }
     }
 
-    assert!(
-        result.len() >= text.len(),
-        "url wrapping only grows the text"
-    );
+    assert!(result.len() >= text.len(), "url wrapping only grows the text");
 
     result
 }
@@ -201,10 +184,7 @@ fn token_wrap(result: &mut String, token: &str) {
     let core = token.trim_end_matches(TRAILING_PUNCTUATION);
 
     assert!(core.len() <= token.len(), "core must not exceed the token");
-    assert!(
-        token.is_char_boundary(core.len()),
-        "core boundary must be valid"
-    );
+    assert!(token.is_char_boundary(core.len()), "core boundary must be valid");
 
     let suffix = &token[core.len()..];
 
@@ -246,10 +226,7 @@ mod tests {
 
         doc_emit(&mut output, "    ", "Get a summoner by PUUID.");
 
-        assert!(
-            output == "    /// Get a summoner by PUUID.\n",
-            "unexpected output: {output:?}"
-        );
+        assert!(output == "    /// Get a summoner by PUUID.\n", "unexpected output: {output:?}");
     }
 
     #[test]
@@ -258,10 +235,7 @@ mod tests {
 
         doc_emit(&mut output, "", "See [foo] and [bar].");
 
-        assert!(
-            output == "/// See \\[foo\\] and \\[bar\\].\n",
-            "unexpected output: {output:?}"
-        );
+        assert!(output == "/// See \\[foo\\] and \\[bar\\].\n", "unexpected output: {output:?}");
     }
 
     #[test]
@@ -270,10 +244,7 @@ mod tests {
 
         doc_emit(&mut output, "", "https://example.com/issues/1");
 
-        assert!(
-            output == "/// <https://example.com/issues/1>\n",
-            "unexpected output: {output:?}"
-        );
+        assert!(output == "/// <https://example.com/issues/1>\n", "unexpected output: {output:?}");
     }
 
     #[test]
@@ -282,10 +253,7 @@ mod tests {
 
         doc_emit(&mut output, "", "See https://example.com/x.");
 
-        assert!(
-            output == "/// See <https://example.com/x>.\n",
-            "unexpected output: {output:?}"
-        );
+        assert!(output == "/// See <https://example.com/x>.\n", "unexpected output: {output:?}");
     }
 
     #[test]
@@ -294,10 +262,7 @@ mod tests {
 
         doc_emit(&mut output, "", "Use `puuid` instead.");
 
-        assert!(
-            output == "/// Use `puuid` instead.\n",
-            "unexpected output: {output:?}"
-        );
+        assert!(output == "/// Use `puuid` instead.\n", "unexpected output: {output:?}");
     }
 
     #[test]
@@ -323,10 +288,7 @@ mod tests {
     fn html_normalize_break_to_newline() {
         let normalized = html_normalize("line one<br>line two");
 
-        assert!(
-            normalized == "line one\nline two",
-            "unexpected: {normalized:?}"
-        );
+        assert!(normalized == "line one\nline two", "unexpected: {normalized:?}");
     }
 
     #[test]
@@ -338,10 +300,7 @@ mod tests {
 
         let emitted = output.matches("///").count();
 
-        assert!(
-            emitted <= DOC_LINE_COUNT_MAX as usize + 2,
-            "line count not bounded"
-        );
+        assert!(emitted <= DOC_LINE_COUNT_MAX as usize + 2, "line count not bounded");
         assert!(output.contains("(truncated)"), "must mark truncation");
     }
 

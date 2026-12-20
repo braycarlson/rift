@@ -1,5 +1,9 @@
 use rift::client::{
-    JITTER_MS_MAX, RETRY_BACKOFF_MS_BASE, RETRY_BACKOFF_MS_MAX, backoff_duration, path_encode,
+    JITTER_MS_MAX,
+    RETRY_BACKOFF_MS_BASE,
+    RETRY_BACKOFF_MS_MAX,
+    backoff_duration,
+    path_encode,
 };
 use rift::error::status_retriable;
 
@@ -13,15 +17,9 @@ fn backoff_grows_and_caps() {
     let jitter = u128::from(JITTER_MS_MAX);
 
     assert!(first >= base, "first backoff floor: {first}");
-    assert!(
-        first < base + jitter,
-        "first backoff ceiling with jitter: {first}"
-    );
+    assert!(first < base + jitter, "first backoff ceiling with jitter: {first}");
     assert!(second >= 2 * base, "second backoff floor: {second}");
-    assert!(
-        far < u128::from(RETRY_BACKOFF_MS_MAX + JITTER_MS_MAX),
-        "backoff must cap: {far}"
-    );
+    assert!(far < u128::from(RETRY_BACKOFF_MS_MAX + JITTER_MS_MAX), "backoff must cap: {far}");
 }
 
 #[test]

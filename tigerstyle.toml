@@ -1,0 +1,2 @@
+extend_exclude = ["crates/rift/src/generated/**"]
+extend_select = ["TS022", "TS026"]

@@ -31,16 +31,9 @@ fn uncached_endpoint_not_stored() {
     let cache = cache(ENTRIES_SMALL);
     let body = Bytes::from_static(b"payload");
 
-    cache.insert(
-        "https://x/live",
-        "spectator-v5.getCurrentGameInfoByPuuid",
-        &body,
-    );
+    cache.insert("https://x/live", "spectator-v5.getCurrentGameInfoByPuuid", &body);
 
-    assert!(
-        cache.get("https://x/live").is_none(),
-        "ttl 0 must not cache"
-    );
+    assert!(cache.get("https://x/live").is_none(), "ttl 0 must not cache");
 }
 
 #[test]
@@ -50,10 +43,7 @@ fn oversized_body_not_stored() {
 
     cache.insert("https://x/match", "match-v5.getMatch", &body);
 
-    assert!(
-        cache.get("https://x/match").is_none(),
-        "oversized must skip"
-    );
+    assert!(cache.get("https://x/match").is_none(), "oversized must skip");
 }
 
 #[test]
@@ -84,10 +74,7 @@ fn expired_entry_not_returned_and_keeps_invariant() {
         }
     }
 
-    assert!(
-        cache.get("https://x/a").is_none(),
-        "expired entry must not be returned"
-    );
+    assert!(cache.get("https://x/a").is_none(), "expired entry must not be returned");
 
     cache.insert("https://x/b", "match-v5.getMatch", &body);
 
@@ -103,14 +90,8 @@ fn ttl_override_takes_precedence() {
 
     config.ttl_overrides.push(("league-v4.".to_string(), 120));
 
-    assert!(
-        config.ttl_seconds("league-v4.getLeagueById") == 120,
-        "override must apply"
-    );
-    assert!(
-        config.ttl_seconds("match-v5.getMatch") == 3_600,
-        "table default must still apply"
-    );
+    assert!(config.ttl_seconds("league-v4.getLeagueById") == 120, "override must apply");
+    assert!(config.ttl_seconds("match-v5.getMatch") == 3_600, "table default must still apply");
     assert!(
         config.ttl_seconds("champion-v3.getChampionInfo") == 0,
         "unlisted endpoint is uncached"

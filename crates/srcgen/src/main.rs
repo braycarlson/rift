@@ -24,17 +24,11 @@ fn main() -> anyhow::Result<()> {
         fetch::spec_files_fetch(spec_directory)?;
     }
 
-    assert!(
-        spec_directory.is_dir(),
-        "spec directory must exist: {SPEC_DIRECTORY}"
-    );
+    assert!(spec_directory.is_dir(), "spec directory must exist: {SPEC_DIRECTORY}");
 
     generate::generate_all(spec_directory, spec_manual_directory, target_directory)?;
 
-    assert!(
-        target_directory.join("mod.rs").is_file(),
-        "generated mod.rs must exist"
-    );
+    assert!(target_directory.join("mod.rs").is_file(), "generated mod.rs must exist");
 
     Ok(())
 }

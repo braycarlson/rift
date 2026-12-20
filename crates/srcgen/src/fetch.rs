@@ -56,11 +56,7 @@ pub fn spec_files_fetch(spec_directory: &Path) -> anyhow::Result<()> {
     fs::create_dir_all(spec_directory)
         .with_context(|| format!("directory creation failed: {}", spec_directory.display()))?;
 
-    assert!(
-        spec_directory.is_dir(),
-        "spec directory must exist: {}",
-        spec_directory.display()
-    );
+    assert!(spec_directory.is_dir(), "spec directory must exist: {}", spec_directory.display());
 
     let mut iterations: u32 = 0;
 
@@ -87,10 +83,7 @@ pub fn spec_files_fetch(spec_directory: &Path) -> anyhow::Result<()> {
         println!("fetched {}", path_target.display());
     }
 
-    assert!(
-        iterations as usize == SPEC_FILES.len(),
-        "all spec files must be fetched"
-    );
+    assert!(iterations as usize == SPEC_FILES.len(), "all spec files must be fetched");
 
     Ok(())
 }
@@ -99,9 +92,7 @@ fn spec_file_fetch(url: &str) -> anyhow::Result<String> {
     assert!(!url.is_empty(), "url must not be empty");
     assert!(url.starts_with("https://"), "url must use https: {url}");
 
-    let mut response = ureq::get(url)
-        .call()
-        .with_context(|| format!("request failed: {url}"))?;
+    let mut response = ureq::get(url).call().with_context(|| format!("request failed: {url}"))?;
 
     let body = response
         .body_mut()

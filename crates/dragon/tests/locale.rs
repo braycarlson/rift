@@ -13,9 +13,6 @@ fn as_str_round_trips_through_from_str() {
 
 #[test]
 fn from_str_is_case_insensitive() {
-    assert!(
-        Locale::from_str("EN_us") == Ok(Locale::EnUs),
-        "parse must ignore case"
-    );
+    assert!(Locale::from_str("EN_us") == Ok(Locale::EnUs), "parse must ignore case");
     assert!(Locale::from_str("xx_YY").is_err(), "unknown must error");
 }

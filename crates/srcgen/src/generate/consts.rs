@@ -92,20 +92,14 @@ pub fn consts_generate(input: &ConstsInput) -> String {
         },
     );
 
-    assert!(
-        output.contains("pub struct Queue"),
-        "consts output must contain Queue"
-    );
+    assert!(output.contains("pub struct Queue"), "consts output must contain Queue");
 
     output
 }
 
 fn numeric_pairs<T: std::fmt::Display>(entries: &[NumericEntry<T>]) -> Vec<ConstPair> {
     assert!(!entries.is_empty(), "numeric entries must not be empty");
-    assert!(
-        entries.len() <= ENTRY_COUNT_MAX as usize,
-        "entry count exceeds {ENTRY_COUNT_MAX}"
-    );
+    assert!(entries.len() <= ENTRY_COUNT_MAX as usize, "entry count exceeds {ENTRY_COUNT_MAX}");
 
     let mut pairs = Vec::with_capacity(entries.len());
 
@@ -122,10 +116,7 @@ fn numeric_pairs<T: std::fmt::Display>(entries: &[NumericEntry<T>]) -> Vec<Const
 
 fn string_pairs(entries: &[StringEntry]) -> Vec<ConstPair> {
     assert!(!entries.is_empty(), "string entries must not be empty");
-    assert!(
-        entries.len() <= ENTRY_COUNT_MAX as usize,
-        "entry count exceeds {ENTRY_COUNT_MAX}"
-    );
+    assert!(entries.len() <= ENTRY_COUNT_MAX as usize, "entry count exceeds {ENTRY_COUNT_MAX}");
 
     let mut pairs = Vec::with_capacity(entries.len());
 
@@ -142,10 +133,7 @@ fn string_pairs(entries: &[StringEntry]) -> Vec<ConstPair> {
 
 fn queue_type_pairs(entries: &[QueueTypeEntry]) -> Vec<ConstPair> {
     assert!(!entries.is_empty(), "queue type entries must not be empty");
-    assert!(
-        entries.len() <= ENTRY_COUNT_MAX as usize,
-        "entry count exceeds {ENTRY_COUNT_MAX}"
-    );
+    assert!(entries.len() <= ENTRY_COUNT_MAX as usize, "entry count exceeds {ENTRY_COUNT_MAX}");
 
     let mut pairs = Vec::with_capacity(entries.len());
 
@@ -161,19 +149,12 @@ fn queue_type_pairs(entries: &[QueueTypeEntry]) -> Vec<ConstPair> {
 }
 
 fn pairs_sorted_unique(pairs: &[ConstPair]) -> Vec<&ConstPair> {
-    assert!(
-        pairs.len() <= ENTRY_COUNT_MAX as usize,
-        "entry count exceeds {ENTRY_COUNT_MAX}"
-    );
+    assert!(pairs.len() <= ENTRY_COUNT_MAX as usize, "entry count exceeds {ENTRY_COUNT_MAX}");
 
     let mut names: BTreeSet<&str> = BTreeSet::new();
 
     for pair in pairs {
-        assert!(
-            names.insert(&pair.name),
-            "duplicate const name: {}",
-            pair.name
-        );
+        assert!(names.insert(&pair.name), "duplicate const name: {}", pair.name);
     }
 
     let mut sorted: Vec<&ConstPair> = pairs.iter().collect();
@@ -197,10 +178,7 @@ fn newtype_emit(output: &mut String, spec: &NewtypeSpec) {
     let type_name = spec.type_name;
 
     assert!(!pairs.is_empty(), "pairs must not be empty: {type_name}");
-    assert!(
-        pairs.len() <= ENTRY_COUNT_MAX as usize,
-        "entry count exceeds {ENTRY_COUNT_MAX}"
-    );
+    assert!(pairs.len() <= ENTRY_COUNT_MAX as usize, "entry count exceeds {ENTRY_COUNT_MAX}");
 
     let sorted = pairs_sorted_unique(pairs);
 
@@ -214,10 +192,7 @@ fn newtype_emit(output: &mut String, spec: &NewtypeSpec) {
     for pair in &sorted {
         iterations += 1;
 
-        assert!(
-            iterations <= ENTRY_COUNT_MAX,
-            "entry count exceeds {ENTRY_COUNT_MAX}"
-        );
+        assert!(iterations <= ENTRY_COUNT_MAX, "entry count exceeds {ENTRY_COUNT_MAX}");
 
         let _ = writeln!(output, "    /// {}", pair.doc);
         let _ = writeln!(
@@ -228,21 +203,14 @@ fn newtype_emit(output: &mut String, spec: &NewtypeSpec) {
     }
 
     output.push_str("\n    /// Every named constant, sorted by name.\n");
-    let _ = writeln!(
-        output,
-        "    pub const ALL: [{type_name}; {}] = [",
-        sorted.len()
-    );
+    let _ = writeln!(output, "    pub const ALL: [{type_name}; {}] = [", sorted.len());
 
     let mut all_iterations: u32 = 0;
 
     for pair in &sorted {
         all_iterations += 1;
 
-        assert!(
-            all_iterations <= ENTRY_COUNT_MAX,
-            "entry count exceeds {ENTRY_COUNT_MAX}"
-        );
+        assert!(all_iterations <= ENTRY_COUNT_MAX, "entry count exceeds {ENTRY_COUNT_MAX}");
 
         let _ = writeln!(output, "        Self::{},", pair.name);
     }
@@ -273,10 +241,7 @@ fn newtype_traits_emit(output: &mut String, type_name: &str, repr: &str) {
     output.push_str(" -> Result<S::Ok, S::Error> {\n");
     output.push_str("        serde::Serialize::serialize(&self.0, serializer)\n    }\n}\n");
 
-    let _ = writeln!(
-        output,
-        "\nimpl<'de> serde::Deserialize<'de> for {type_name} {{"
-    );
+    let _ = writeln!(output, "\nimpl<'de> serde::Deserialize<'de> for {type_name} {{");
     output.push_str("    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D)");
     output.push_str(" -> Result<Self, D::Error> {\n");
     let _ = writeln!(
@@ -298,10 +263,7 @@ fn string_module_emit(output: &mut String, spec: &StringModuleSpec) {
     let pairs = spec.pairs;
 
     assert!(!pairs.is_empty(), "pairs must not be empty: {module_name}");
-    assert!(
-        pairs.len() <= ENTRY_COUNT_MAX as usize,
-        "entry count exceeds {ENTRY_COUNT_MAX}"
-    );
+    assert!(pairs.len() <= ENTRY_COUNT_MAX as usize, "entry count exceeds {ENTRY_COUNT_MAX}");
 
     let _ = writeln!(output, "\n/// {doc}");
     let _ = writeln!(output, "pub mod {module_name} {{");
@@ -311,17 +273,10 @@ fn string_module_emit(output: &mut String, spec: &StringModuleSpec) {
     for pair in pairs_sorted_unique(pairs) {
         iterations += 1;
 
-        assert!(
-            iterations <= ENTRY_COUNT_MAX,
-            "entry count exceeds {ENTRY_COUNT_MAX}"
-        );
+        assert!(iterations <= ENTRY_COUNT_MAX, "entry count exceeds {ENTRY_COUNT_MAX}");
 
         let _ = writeln!(output, "    /// {}", pair.doc);
-        let _ = writeln!(
-            output,
-            "    pub const {}: &str = {:?};",
-            pair.name, pair.value
-        );
+        let _ = writeln!(output, "    pub const {}: &str = {:?};", pair.name, pair.value);
     }
 
     output.push_str("}\n");
@@ -337,11 +292,7 @@ fn champions_emit(output: &mut String, champions: &[ChampionEntry]) {
     let mut pairs = Vec::with_capacity(champions.len());
 
     for champion in champions {
-        assert!(
-            i16::try_from(champion.id).is_ok(),
-            "champion id must fit i16: {}",
-            champion.id
-        );
+        assert!(i16::try_from(champion.id).is_ok(), "champion id must fit i16: {}", champion.id);
 
         pairs.push(ConstPair {
             doc: format!("{}.", champion.name),
@@ -361,11 +312,7 @@ fn champions_emit(output: &mut String, champions: &[ChampionEntry]) {
     );
 
     output.push_str("\n/// Every champion as `(id, alias, display name)`, sorted by id.\n");
-    let _ = writeln!(
-        output,
-        "pub const CHAMPIONS: [(i16, &str, &str); {}] = [",
-        champions.len(),
-    );
+    let _ = writeln!(output, "pub const CHAMPIONS: [(i16, &str, &str); {}] = [", champions.len());
 
     let mut iterations: u32 = 0;
     let mut id_previous: i32 = i32::MIN;
@@ -373,23 +320,13 @@ fn champions_emit(output: &mut String, champions: &[ChampionEntry]) {
     for champion in champions {
         iterations += 1;
 
-        assert!(
-            iterations <= CHAMPION_COUNT_MAX,
-            "champion count exceeds {CHAMPION_COUNT_MAX}"
-        );
-        assert!(
-            champion.id > id_previous,
-            "champions must be sorted by id: {}",
-            champion.id
-        );
+        assert!(iterations <= CHAMPION_COUNT_MAX, "champion count exceeds {CHAMPION_COUNT_MAX}");
+        assert!(champion.id > id_previous, "champions must be sorted by id: {}", champion.id);
 
         id_previous = champion.id;
 
-        let _ = writeln!(
-            output,
-            "    ({}, {:?}, {:?}),",
-            champion.id, champion.alias, champion.name,
-        );
+        let _ =
+            writeln!(output, "    ({}, {:?}, {:?}),", champion.id, champion.alias, champion.name);
     }
 
     output.push_str("];\n");

@@ -14,19 +14,14 @@ fn api_new() -> DragonApi {
 }
 
 async fn version_latest_fetch(api: &DragonApi) -> String {
-    api.version_latest_fetch()
-        .await
-        .expect("latest version fetch must succeed")
+    api.version_latest_fetch().await.expect("latest version fetch must succeed")
 }
 
 #[tokio::test]
 async fn versions_return_latest_first() {
     let api = api_new();
 
-    let versions = api
-        .versions_fetch()
-        .await
-        .expect("versions fetch must succeed");
+    let versions = api.versions_fetch().await.expect("versions fetch must succeed");
 
     assert!(!versions.is_empty(), "versions must not be empty");
 
@@ -43,10 +38,7 @@ async fn versions_return_latest_first() {
 async fn languages_contain_english() {
     let api = api_new();
 
-    let languages = api
-        .languages_fetch()
-        .await
-        .expect("languages fetch must succeed");
+    let languages = api.languages_fetch().await.expect("languages fetch must succeed");
 
     assert!(!languages.is_empty(), "languages must not be empty");
     assert!(
@@ -60,22 +52,14 @@ async fn champions_contain_aatrox() {
     let api = api_new();
     let version = version_latest_fetch(&api).await;
 
-    let champions = api
-        .champions_fetch(&version, LANGUAGE)
-        .await
-        .expect("champions fetch must succeed");
+    let champions =
+        api.champions_fetch(&version, LANGUAGE).await.expect("champions fetch must succeed");
 
     assert!(!champions.data.is_empty(), "champions must not be empty");
 
-    let aatrox = champions
-        .data
-        .get(CHAMPION_ID_AATROX)
-        .expect("Aatrox must exist");
+    let aatrox = champions.data.get(CHAMPION_ID_AATROX).expect("Aatrox must exist");
 
-    assert!(
-        aatrox.key.as_ref() == CHAMPION_KEY_AATROX,
-        "key must be 266"
-    );
+    assert!(aatrox.key.as_ref() == CHAMPION_KEY_AATROX, "key must be 266");
     assert!(!aatrox.name.is_empty(), "name must not be empty");
     assert!(!aatrox.image.full.is_empty(), "image must not be empty");
 }
@@ -85,10 +69,7 @@ async fn items_contain_boots() {
     let api = api_new();
     let version = version_latest_fetch(&api).await;
 
-    let items = api
-        .items_fetch(&version, LANGUAGE)
-        .await
-        .expect("items fetch must succeed");
+    let items = api.items_fetch(&version, LANGUAGE).await.expect("items fetch must succeed");
 
     assert!(!items.data.is_empty(), "items must not be empty");
 
@@ -105,10 +86,7 @@ async fn items_unknown_version_returns_not_found() {
 
     let result = api.items_fetch(VERSION_UNKNOWN, LANGUAGE).await;
 
-    assert!(
-        matches!(result, Err(Error::NotFound { .. })),
-        "expected NotFound, got {result:?}"
-    );
+    assert!(matches!(result, Err(Error::NotFound { .. })), "expected NotFound, got {result:?}");
 }
 
 #[tokio::test]
@@ -116,10 +94,7 @@ async fn runes_contain_five_trees() {
     let api = api_new();
     let version = version_latest_fetch(&api).await;
 
-    let trees = api
-        .runes_fetch(&version, LANGUAGE)
-        .await
-        .expect("runes fetch must succeed");
+    let trees = api.runes_fetch(&version, LANGUAGE).await.expect("runes fetch must succeed");
 
     assert!(trees.len() == RUNE_TREE_COUNT, "must have five rune trees");
 
@@ -141,10 +116,7 @@ async fn summoner_spells_contain_flash() {
 
     assert!(!spells.data.is_empty(), "spells must not be empty");
 
-    let flash = spells
-        .data
-        .get(SUMMONER_SPELL_ID_FLASH)
-        .expect("Flash must exist");
+    let flash = spells.data.get(SUMMONER_SPELL_ID_FLASH).expect("Flash must exist");
 
     assert!(!flash.name.is_empty(), "name must not be empty");
     assert!(!flash.modes.is_empty(), "modes must not be empty");
@@ -174,19 +146,10 @@ async fn champion_detail_has_spells() {
         .await
         .expect("champion detail fetch must succeed");
 
-    let aatrox = file
-        .data
-        .get(CHAMPION_ID_AATROX)
-        .expect("Aatrox detail must exist");
+    let aatrox = file.data.get(CHAMPION_ID_AATROX).expect("Aatrox detail must exist");
 
-    assert!(
-        aatrox.key.as_ref() == CHAMPION_KEY_AATROX,
-        "key must be 266"
-    );
-    assert!(
-        aatrox.spells.len() == CHAMPION_SPELL_COUNT,
-        "a champion has four spells"
-    );
+    assert!(aatrox.key.as_ref() == CHAMPION_KEY_AATROX, "key must be 266");
+    assert!(aatrox.spells.len() == CHAMPION_SPELL_COUNT, "a champion has four spells");
     assert!(!aatrox.passive.name.is_empty(), "passive must have a name");
     assert!(!aatrox.lore.is_empty(), "lore must not be empty");
 }
@@ -195,18 +158,11 @@ async fn champion_detail_has_spells() {
 async fn realms_expose_current_version() {
     let api = api_new();
 
-    let realm = api
-        .realms_fetch("na")
-        .await
-        .expect("realms fetch must succeed");
+    let realm = api.realms_fetch("na").await.expect("realms fetch must succeed");
 
     assert!(!realm.version.is_empty(), "realm version must not be empty");
     assert!(
-        realm
-            .version
-            .chars()
-            .next()
-            .is_some_and(|c| c.is_ascii_digit()),
+        realm.version.chars().next().is_some_and(|c| c.is_ascii_digit()),
         "realm version must start with a digit: {}",
         realm.version
     );
@@ -217,14 +173,9 @@ async fn champion_unknown_id_returns_not_found() {
     let api = api_new();
     let version = version_latest_fetch(&api).await;
 
-    let result = api
-        .champion_fetch(&version, LANGUAGE, "NotARealChampion")
-        .await;
+    let result = api.champion_fetch(&version, LANGUAGE, "NotARealChampion").await;
 
-    assert!(
-        matches!(result, Err(Error::NotFound { .. })),
-        "expected NotFound, got {result:?}"
-    );
+    assert!(matches!(result, Err(Error::NotFound { .. })), "expected NotFound, got {result:?}");
 }
 
 #[tokio::test]
@@ -233,27 +184,15 @@ async fn realms_unknown_region_returns_not_found() {
 
     let result = api.realms_fetch("zz").await;
 
-    assert!(
-        matches!(result, Err(Error::NotFound { .. })),
-        "expected NotFound, got {result:?}"
-    );
+    assert!(matches!(result, Err(Error::NotFound { .. })), "expected NotFound, got {result:?}");
 }
 
 #[tokio::test]
 async fn repeated_versions_fetch_stays_consistent() {
     let api = api_new();
 
-    let first = api
-        .versions_fetch()
-        .await
-        .expect("first versions fetch must succeed");
-    let second = api
-        .versions_fetch()
-        .await
-        .expect("second versions fetch must succeed");
+    let first = api.versions_fetch().await.expect("first versions fetch must succeed");
+    let second = api.versions_fetch().await.expect("second versions fetch must succeed");
 
-    assert!(
-        first == second,
-        "repeated versions fetch must return the same list"
-    );
+    assert!(first == second, "repeated versions fetch must return the same list");
 }

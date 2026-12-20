@@ -31,10 +31,7 @@ impl RiotApi {
     ) -> Result<Option<(MatchDto, Bytes)>, Error> {
         assert!(!match_id.is_empty(), "match id must not be empty");
 
-        let path = Cow::Owned(format!(
-            "{MATCH_V5_GET_MATCH_PATH}/{}",
-            path_encode(match_id)
-        ));
+        let path = Cow::Owned(format!("{MATCH_V5_GET_MATCH_PATH}/{}", path_encode(match_id)));
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {

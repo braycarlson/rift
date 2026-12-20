@@ -19,12 +19,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let query = MatchV5GetMatchIdsByPuuidQuery::default();
 
     let match_ids = api
-        .match_v5_match_ids_all(
-            RegionalRoute::Americas,
-            &account.puuid,
-            &query,
-            MATCH_IDS_MAX,
-        )
+        .match_v5_match_ids_all(RegionalRoute::Americas, &account.puuid, &query, MATCH_IDS_MAX)
         .await?;
 
     println!("collected {} match ids", match_ids.len());

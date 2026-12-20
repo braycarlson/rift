@@ -45,21 +45,14 @@ pub fn meta_generate(open_api: &OpenApi) -> anyhow::Result<String> {
     output.push_str(ENDPOINT_SOURCE);
     output.push_str("\n/// Every generated endpoint, sorted by operation id.\n");
 
-    let _ = writeln!(
-        output,
-        "pub const ENDPOINTS: [Endpoint; {}] = [",
-        endpoints.len()
-    );
+    let _ = writeln!(output, "pub const ENDPOINTS: [Endpoint; {}] = [", endpoints.len());
 
     let mut iterations: u32 = 0;
 
     for endpoint in &endpoints {
         iterations += 1;
 
-        assert!(
-            iterations <= OPERATION_COUNT_MAX,
-            "endpoint count exceeds {OPERATION_COUNT_MAX}"
-        );
+        assert!(iterations <= OPERATION_COUNT_MAX, "endpoint count exceeds {OPERATION_COUNT_MAX}");
 
         let _ = writeln!(output, "    Endpoint {{");
         let _ = writeln!(output, "        id: {:?},", endpoint.id);
@@ -84,10 +77,7 @@ fn endpoints_collect(open_api: &OpenApi) -> anyhow::Result<Vec<EndpointRecord>> 
     for (path, path_item) in &open_api.paths {
         iterations += 1;
 
-        assert!(
-            iterations <= OPERATION_COUNT_MAX,
-            "path count exceeds {OPERATION_COUNT_MAX}"
-        );
+        assert!(iterations <= OPERATION_COUNT_MAX, "path count exceeds {OPERATION_COUNT_MAX}");
 
         let operations: [(&'static str, Option<&Operation>); 5] = [
             ("DELETE", path_item.delete.as_ref()),

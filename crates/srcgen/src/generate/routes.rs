@@ -34,14 +34,8 @@ impl std::error::Error for RouteParseError {}
 ";
 
 pub fn routes_generate(routes_table: &RoutesTable) -> anyhow::Result<String> {
-    assert!(
-        !routes_table.platform.is_empty(),
-        "platform routes must not be empty"
-    );
-    assert!(
-        !routes_table.regional.is_empty(),
-        "regional routes must not be empty"
-    );
+    assert!(!routes_table.platform.is_empty(), "platform routes must not be empty");
+    assert!(!routes_table.regional.is_empty(), "regional routes must not be empty");
 
     let mut output = String::with_capacity(OUTPUT_CAPACITY);
 
@@ -79,10 +73,7 @@ pub fn routes_generate(routes_table: &RoutesTable) -> anyhow::Result<String> {
         },
     )?;
 
-    assert!(
-        output.contains("pub enum PlatformRoute"),
-        "routes output must contain PlatformRoute"
-    );
+    assert!(output.contains("pub enum PlatformRoute"), "routes output must contain PlatformRoute");
 
     Ok(output)
 }
@@ -100,14 +91,8 @@ fn route_enum_emit(output: &mut String, spec: &RouteEnumSpec) -> anyhow::Result<
     let regional_include = spec.regional_include;
     let type_name = spec.type_name;
 
-    assert!(
-        !entries.is_empty(),
-        "entries must not be empty: {type_name}"
-    );
-    assert!(
-        entries.len() <= ROUTE_COUNT_MAX as usize,
-        "route count exceeds {ROUTE_COUNT_MAX}"
-    );
+    assert!(!entries.is_empty(), "entries must not be empty: {type_name}");
+    assert!(entries.len() <= ROUTE_COUNT_MAX as usize, "route count exceeds {ROUTE_COUNT_MAX}");
 
     let mut identifiers: BTreeSet<u8> = BTreeSet::new();
 
@@ -120,15 +105,8 @@ fn route_enum_emit(output: &mut String, spec: &RouteEnumSpec) -> anyhow::Result<
     for (key, entry) in entries {
         iterations += 1;
 
-        assert!(
-            iterations <= ROUTE_COUNT_MAX,
-            "route count exceeds {ROUTE_COUNT_MAX}"
-        );
-        assert!(
-            identifiers.insert(entry.id),
-            "duplicate route id: {}",
-            entry.id
-        );
+        assert!(iterations <= ROUTE_COUNT_MAX, "route count exceeds {ROUTE_COUNT_MAX}");
+        assert!(identifiers.insert(entry.id), "duplicate route id: {}", entry.id);
 
         let _ = writeln!(output, "    /// The `{key}` routing value.");
         let _ = writeln!(output, "    {} = {},", naming::variant_name(key), entry.id);
@@ -157,21 +135,14 @@ fn all_array_emit(output: &mut String, type_name: &str, entries: &BTreeMap<Strin
     assert!(!entries.is_empty(), "entries must not be empty");
 
     let _ = writeln!(output, "    /// Every routing value, in declaration order.");
-    let _ = writeln!(
-        output,
-        "    pub const ALL: [{type_name}; {}] = [",
-        entries.len()
-    );
+    let _ = writeln!(output, "    pub const ALL: [{type_name}; {}] = [", entries.len());
 
     let mut iterations: u32 = 0;
 
     for key in entries.keys() {
         iterations += 1;
 
-        assert!(
-            iterations <= ROUTE_COUNT_MAX,
-            "route count exceeds {ROUTE_COUNT_MAX}"
-        );
+        assert!(iterations <= ROUTE_COUNT_MAX, "route count exceeds {ROUTE_COUNT_MAX}");
 
         let _ = writeln!(output, "        Self::{},", naming::variant_name(key));
     }
@@ -190,16 +161,9 @@ fn as_str_emit(output: &mut String, entries: &BTreeMap<String, RouteEntry>) {
     for key in entries.keys() {
         iterations += 1;
 
-        assert!(
-            iterations <= ROUTE_COUNT_MAX,
-            "route count exceeds {ROUTE_COUNT_MAX}"
-        );
+        assert!(iterations <= ROUTE_COUNT_MAX, "route count exceeds {ROUTE_COUNT_MAX}");
 
-        let _ = writeln!(
-            output,
-            "            Self::{} => {key:?},",
-            naming::variant_name(key)
-        );
+        let _ = writeln!(output, "            Self::{} => {key:?},", naming::variant_name(key));
     }
 
     output.push_str("        }\n    }\n");
@@ -221,10 +185,7 @@ fn regional_route_emit(
     for (key, entry) in entries {
         iterations += 1;
 
-        assert!(
-            iterations <= ROUTE_COUNT_MAX,
-            "route count exceeds {ROUTE_COUNT_MAX}"
-        );
+        assert!(iterations <= ROUTE_COUNT_MAX, "route count exceeds {ROUTE_COUNT_MAX}");
 
         let Some(regional_route) = &entry.regional_route else {
             anyhow::bail!("platform route missing regional route: {key}");
@@ -268,16 +229,9 @@ fn from_str_impl_emit(
     for key in entries.keys() {
         iterations += 1;
 
-        assert!(
-            iterations <= ROUTE_COUNT_MAX,
-            "route count exceeds {ROUTE_COUNT_MAX}"
-        );
+        assert!(iterations <= ROUTE_COUNT_MAX, "route count exceeds {ROUTE_COUNT_MAX}");
 
-        let _ = writeln!(
-            output,
-            "            {key:?} => Ok(Self::{}),",
-            naming::variant_name(key)
-        );
+        let _ = writeln!(output, "            {key:?} => Ok(Self::{}),", naming::variant_name(key));
     }
 
     output.push_str("            _ => Err(RouteParseError),\n");
@@ -292,10 +246,7 @@ fn serde_impl_emit(output: &mut String, type_name: &str) {
     output.push_str(" -> Result<S::Ok, S::Error> {\n");
     output.push_str("        serializer.serialize_str(self.as_str())\n    }\n}\n");
 
-    let _ = writeln!(
-        output,
-        "\nimpl<'de> serde::Deserialize<'de> for {type_name} {{"
-    );
+    let _ = writeln!(output, "\nimpl<'de> serde::Deserialize<'de> for {type_name} {{");
     output.push_str("    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D)");
     output.push_str(" -> Result<Self, D::Error> {\n");
     output.push_str(

@@ -18,11 +18,8 @@ use crate::rate_limit::{RateHeaders, RateLimiter};
 
 #[doc(hidden)]
 pub const JITTER_MS_MAX: u64 = 500;
-const PATH_ENCODE_SET: &AsciiSet = &NON_ALPHANUMERIC
-    .remove(b'-')
-    .remove(b'.')
-    .remove(b'_')
-    .remove(b'~');
+const PATH_ENCODE_SET: &AsciiSet =
+    &NON_ALPHANUMERIC.remove(b'-').remove(b'.').remove(b'_').remove(b'~');
 const RATE_LIMIT_ITERATIONS_MAX: u32 = 256;
 const RATE_LIMIT_WAIT_MS_MAX: u64 = 120_000;
 const RESPONSE_BYTES_MAX: usize = 64 * 1024 * 1024;
@@ -72,19 +69,13 @@ pub(crate) struct RequestPlan {
 /// `status_last` is `0` when the attempt failed in transport before any HTTP
 /// status was received; [`Error::RetriesExhausted`] carries that value through.
 enum AttemptError {
-    Retriable {
-        status_last: u16,
-        retry_after: Option<Duration>,
-    },
+    Retriable { status_last: u16, retry_after: Option<Duration> },
     Terminal(Error),
 }
 
 fn attempt_transport(error: Error) -> AttemptError {
     if error.is_retriable() {
-        return AttemptError::Retriable {
-            status_last: 0,
-            retry_after: None,
-        };
+        return AttemptError::Retriable { status_last: 0, retry_after: None };
     }
 
     AttemptError::Terminal(error)
@@ -122,10 +113,7 @@ impl RiotApi {
             config.base_url.matches(ROUTE_PLACEHOLDER).count() == 1,
             "base_url must contain exactly one {ROUTE_PLACEHOLDER}"
         );
-        assert!(
-            config.concurrent_requests_max >= 1,
-            "concurrent_requests_max must be positive"
-        );
+        assert!(config.concurrent_requests_max >= 1, "concurrent_requests_max must be positive");
         assert!(
             config.concurrent_requests_max <= config::CONCURRENT_REQUESTS_MAX,
             "concurrent_requests_max exceeds {}",
@@ -205,10 +193,7 @@ impl RiotApi {
     }
 
     async fn request_bytes(&self, plan: RequestPlan) -> Result<Bytes, Error> {
-        assert!(
-            !plan.endpoint_id.is_empty(),
-            "endpoint id must not be empty"
-        );
+        assert!(!plan.endpoint_id.is_empty(), "endpoint id must not be empty");
         assert!(!plan.route.is_empty(), "route must not be empty");
 
         let url = self.url_build(&plan);
@@ -220,11 +205,8 @@ impl RiotApi {
         let permit = self.semaphore.acquire().await;
         let _permit = permit.expect("semaphore is never closed");
 
-        let info = RequestInfo {
-            endpoint_id: plan.endpoint_id,
-            method: plan.method,
-            route: plan.route,
-        };
+        let info =
+            RequestInfo { endpoint_id: plan.endpoint_id, method: plan.method, route: plan.route };
 
         let mut attempts: u32 = 0;
 
@@ -247,10 +229,9 @@ impl RiotApi {
                     return Ok(body);
                 }
                 Err(AttemptError::Terminal(error)) => return Err(error),
-                Err(AttemptError::Retriable {
-                    status_last,
-                    retry_after,
-                }) => (status_last, retry_after),
+                Err(AttemptError::Retriable { status_last, retry_after }) => {
+                    (status_last, retry_after)
+                }
             };
 
             if attempts > self.config.retry_count {
@@ -319,10 +300,7 @@ impl RiotApi {
             )));
         }
 
-        Err(AttemptError::Retriable {
-            status_last: status,
-            retry_after,
-        })
+        Err(AttemptError::Retriable { status_last: status, retry_after })
     }
 
     async fn rate_limit_wait(&self, plan: &RequestPlan, info: &RequestInfo<'_>) {
@@ -374,9 +352,7 @@ impl RiotApi {
         };
 
         if let Some(body) = &plan.body {
-            request = request
-                .header("Content-Type", "application/json")
-                .body(body.clone());
+            request = request.header("Content-Type", "application/json").body(body.clone());
         }
 
         let response = request.send().await?;
@@ -392,9 +368,7 @@ impl RiotApi {
             method_limit: header_str(headers, "x-method-rate-limit"),
         };
 
-        self.rate_limiter
-            .update(plan.route, plan.endpoint_id, &rate_headers)
-            .await;
+        self.rate_limiter.update(plan.route, plan.endpoint_id, &rate_headers).await;
     }
 
     fn url_build(&self, plan: &RequestPlan) -> String {
@@ -509,12 +483,7 @@ fn trace_retry(_info: &RequestInfo<'_>, _attempt: u32, _wait: Duration) {}
 
 #[cfg(feature = "tracing")]
 fn trace_rate_limit_sleep(route: &str, scope: &str, wait: Duration) {
-    tracing::debug!(
-        route,
-        scope,
-        wait_ms = wait.as_millis(),
-        "rift rate limit sleep",
-    );
+    tracing::debug!(route, scope, wait_ms = wait.as_millis(), "rift rate limit sleep",);
 }
 
 #[cfg(not(feature = "tracing"))]
@@ -525,10 +494,7 @@ fn header_str<'a>(headers: &'a HeaderMap, name: &str) -> Option<&'a str> {
 }
 
 fn retry_after_duration(headers: &HeaderMap) -> Option<Duration> {
-    let seconds = header_str(headers, "retry-after")?
-        .trim()
-        .parse::<u64>()
-        .ok()?;
+    let seconds = header_str(headers, "retry-after")?.trim().parse::<u64>().ok()?;
 
     Some(Duration::from_secs(seconds.min(RETRY_AFTER_S_MAX)))
 }
@@ -600,11 +566,7 @@ mod tests {
             seen.insert(jitter);
         }
 
-        assert!(
-            seen.len() >= 100,
-            "jitter must vary: {} distinct",
-            seen.len()
-        );
+        assert!(seen.len() >= 100, "jitter must vary: {} distinct", seen.len());
     }
 
     #[test]

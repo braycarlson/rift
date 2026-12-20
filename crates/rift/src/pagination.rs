@@ -29,10 +29,7 @@ impl RiotApi {
         ids_max: u32,
     ) -> Result<Vec<String>, Error> {
         assert!(!puuid.is_empty(), "puuid must not be empty");
-        assert!(
-            ids_max <= MATCH_IDS_ALL_MAX,
-            "ids_max exceeds {MATCH_IDS_ALL_MAX}"
-        );
+        assert!(ids_max <= MATCH_IDS_ALL_MAX, "ids_max exceeds {MATCH_IDS_ALL_MAX}");
 
         let mut collected: Vec<String> = Vec::with_capacity(ids_max as usize);
         let mut start: i32 = query.start.unwrap_or(0);
@@ -50,19 +47,13 @@ impl RiotApi {
                 break;
             }
 
-            let count = i32::try_from(remaining)
-                .unwrap_or(MATCH_IDS_PAGE_MAX)
-                .min(MATCH_IDS_PAGE_MAX);
+            let count =
+                i32::try_from(remaining).unwrap_or(MATCH_IDS_PAGE_MAX).min(MATCH_IDS_PAGE_MAX);
 
-            let page_query = MatchV5GetMatchIdsByPuuidQuery {
-                count: Some(count),
-                start: Some(start),
-                ..*query
-            };
+            let page_query =
+                MatchV5GetMatchIdsByPuuidQuery { count: Some(count), start: Some(start), ..*query };
 
-            let page = self
-                .match_v5_get_match_ids_by_puuid(route, puuid, &page_query)
-                .await?;
+            let page = self.match_v5_get_match_ids_by_puuid(route, puuid, &page_query).await?;
 
             let page_len = page.len();
 
@@ -75,10 +66,7 @@ impl RiotApi {
             start += count;
         }
 
-        assert!(
-            collected.len() <= ids_max as usize,
-            "collected exceeds ids_max"
-        );
+        assert!(collected.len() <= ids_max as usize, "collected exceeds ids_max");
 
         Ok(collected)
     }
@@ -101,10 +89,7 @@ impl RiotApi {
         assert!(!queue.is_empty(), "queue must not be empty");
         assert!(!tier.is_empty(), "tier must not be empty");
         assert!(!division.is_empty(), "division must not be empty");
-        assert!(
-            pages_max <= LEAGUE_PAGES_MAX,
-            "pages_max exceeds {LEAGUE_PAGES_MAX}"
-        );
+        assert!(pages_max <= LEAGUE_PAGES_MAX, "pages_max exceeds {LEAGUE_PAGES_MAX}");
 
         let mut collected: Vec<LeagueEntryDto> = Vec::new();
         let mut page: i32 = 1;
@@ -117,9 +102,8 @@ impl RiotApi {
                 break;
             }
 
-            let entries = self
-                .league_v4_get_league_entries(route, queue, tier, division, Some(page))
-                .await?;
+            let entries =
+                self.league_v4_get_league_entries(route, queue, tier, division, Some(page)).await?;
 
             let Some(entries) = entries else {
                 break;
@@ -133,10 +117,7 @@ impl RiotApi {
             page += 1;
         }
 
-        assert!(
-            iterations <= pages_max + 1,
-            "walk must not exceed the page cap"
-        );
+        assert!(iterations <= pages_max + 1, "walk must not exceed the page cap");
 
         Ok(collected)
     }

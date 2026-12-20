@@ -492,10 +492,7 @@ pub mod lol_challenges_v1 {
         #[serde(rename = "crestBorder", skip_serializing_if = "Option::is_none")]
         pub crest_border: Option<String>,
         /// `prestigeCrestBorderLevel`.
-        #[serde(
-            rename = "prestigeCrestBorderLevel",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "prestigeCrestBorderLevel", skip_serializing_if = "Option::is_none")]
         pub prestige_crest_border_level: Option<i32>,
         /// `title`.
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -826,16 +823,10 @@ pub mod match_v5 {
         #[serde(rename = "abilityUses", skip_serializing_if = "Option::is_none")]
         pub ability_uses: Option<i32>,
         /// `acesBefore15Minutes`.
-        #[serde(
-            rename = "acesBefore15Minutes",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "acesBefore15Minutes", skip_serializing_if = "Option::is_none")]
         pub aces_before15_minutes: Option<i32>,
         /// `alliedJungleMonsterKills`.
-        #[serde(
-            rename = "alliedJungleMonsterKills",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "alliedJungleMonsterKills", skip_serializing_if = "Option::is_none")]
         pub allied_jungle_monster_kills: Option<f32>,
         /// `baronBuffGoldAdvantageOverThreshold`.
         #[serde(
@@ -859,10 +850,7 @@ pub mod match_v5 {
         #[serde(rename = "buffsStolen", skip_serializing_if = "Option::is_none")]
         pub buffs_stolen: Option<i32>,
         /// `completeSupportQuestInTime`.
-        #[serde(
-            rename = "completeSupportQuestInTime",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "completeSupportQuestInTime", skip_serializing_if = "Option::is_none")]
         pub complete_support_quest_in_time: Option<i32>,
         /// `controlWardTimeCoverageInRiverOrEnemyHalf`.
         #[serde(
@@ -877,28 +865,16 @@ pub mod match_v5 {
         #[serde(rename = "damagePerMinute", skip_serializing_if = "Option::is_none")]
         pub damage_per_minute: Option<f32>,
         /// `damageTakenOnTeamPercentage`.
-        #[serde(
-            rename = "damageTakenOnTeamPercentage",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "damageTakenOnTeamPercentage", skip_serializing_if = "Option::is_none")]
         pub damage_taken_on_team_percentage: Option<f32>,
         /// `dancedWithRiftHerald`.
-        #[serde(
-            rename = "dancedWithRiftHerald",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "dancedWithRiftHerald", skip_serializing_if = "Option::is_none")]
         pub danced_with_rift_herald: Option<i32>,
         /// `deathsByEnemyChamps`.
-        #[serde(
-            rename = "deathsByEnemyChamps",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "deathsByEnemyChamps", skip_serializing_if = "Option::is_none")]
         pub deaths_by_enemy_champs: Option<i32>,
         /// `dodgeSkillShotsSmallWindow`.
-        #[serde(
-            rename = "dodgeSkillShotsSmallWindow",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "dodgeSkillShotsSmallWindow", skip_serializing_if = "Option::is_none")]
         pub dodge_skill_shots_small_window: Option<i32>,
         /// `doubleAces`.
         #[serde(rename = "doubleAces", skip_serializing_if = "Option::is_none")]
@@ -910,16 +886,10 @@ pub mod match_v5 {
         #[serde(rename = "earliestBaron", skip_serializing_if = "Option::is_none")]
         pub earliest_baron: Option<f64>,
         /// `earliestDragonTakedown`.
-        #[serde(
-            rename = "earliestDragonTakedown",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "earliestDragonTakedown", skip_serializing_if = "Option::is_none")]
         pub earliest_dragon_takedown: Option<f64>,
         /// `earliestElderDragon`.
-        #[serde(
-            rename = "earliestElderDragon",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "earliestElderDragon", skip_serializing_if = "Option::is_none")]
         pub earliest_elder_dragon: Option<f64>,
         /// `earlyLaningPhaseGoldExpAdvantage`.
         #[serde(
@@ -928,10 +898,7 @@ pub mod match_v5 {
         )]
         pub early_laning_phase_gold_exp_advantage: Option<f64>,
         /// `effectiveHealAndShielding`.
-        #[serde(
-            rename = "effectiveHealAndShielding",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "effectiveHealAndShielding", skip_serializing_if = "Option::is_none")]
         pub effective_heal_and_shielding: Option<f32>,
         /// `elderDragonKillsWithOpposingSoul`.
         #[serde(
@@ -940,22 +907,13 @@ pub mod match_v5 {
         )]
         pub elder_dragon_kills_with_opposing_soul: Option<i32>,
         /// `elderDragonMultikills`.
-        #[serde(
-            rename = "elderDragonMultikills",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "elderDragonMultikills", skip_serializing_if = "Option::is_none")]
         pub elder_dragon_multikills: Option<i32>,
         /// `enemyChampionImmobilizations`.
-        #[serde(
-            rename = "enemyChampionImmobilizations",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "enemyChampionImmobilizations", skip_serializing_if = "Option::is_none")]
         pub enemy_champion_immobilizations: Option<i32>,
         /// `enemyJungleMonsterKills`.
-        #[serde(
-            rename = "enemyJungleMonsterKills",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "enemyJungleMonsterKills", skip_serializing_if = "Option::is_none")]
         pub enemy_jungle_monster_kills: Option<f32>,
         /// `epicMonsterKillsNearEnemyJungler`.
         #[serde(
@@ -973,16 +931,10 @@ pub mod match_v5 {
         #[serde(rename = "epicMonsterSteals", skip_serializing_if = "Option::is_none")]
         pub epic_monster_steals: Option<i32>,
         /// `epicMonsterStolenWithoutSmite`.
-        #[serde(
-            rename = "epicMonsterStolenWithoutSmite",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "epicMonsterStolenWithoutSmite", skip_serializing_if = "Option::is_none")]
         pub epic_monster_stolen_without_smite: Option<i32>,
         /// `fasterSupportQuestCompletion`.
-        #[serde(
-            rename = "fasterSupportQuestCompletion",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "fasterSupportQuestCompletion", skip_serializing_if = "Option::is_none")]
         pub faster_support_quest_completion: Option<i32>,
         /// `fastestLegendary`.
         #[serde(rename = "fastestLegendary", skip_serializing_if = "Option::is_none")]
@@ -991,16 +943,10 @@ pub mod match_v5 {
         #[serde(rename = "firstTurretKilled", skip_serializing_if = "Option::is_none")]
         pub first_turret_killed: Option<f64>,
         /// `firstTurretKilledTime`.
-        #[serde(
-            rename = "firstTurretKilledTime",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "firstTurretKilledTime", skip_serializing_if = "Option::is_none")]
         pub first_turret_killed_time: Option<f32>,
         /// `fistBumpParticipation`.
-        #[serde(
-            rename = "fistBumpParticipation",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "fistBumpParticipation", skip_serializing_if = "Option::is_none")]
         pub fist_bump_participation: Option<i32>,
         /// `flawlessAces`.
         #[serde(rename = "flawlessAces", skip_serializing_if = "Option::is_none")]
@@ -1030,31 +976,19 @@ pub mod match_v5 {
         #[serde(rename = "HealFromMapSources", skip_serializing_if = "Option::is_none")]
         pub heal_from_map_sources: Option<f64>,
         /// `highestChampionDamage`.
-        #[serde(
-            rename = "highestChampionDamage",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "highestChampionDamage", skip_serializing_if = "Option::is_none")]
         pub highest_champion_damage: Option<i32>,
         /// `highestCrowdControlScore`.
-        #[serde(
-            rename = "highestCrowdControlScore",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "highestCrowdControlScore", skip_serializing_if = "Option::is_none")]
         pub highest_crowd_control_score: Option<i32>,
         /// `highestWardKills`.
         #[serde(rename = "highestWardKills", skip_serializing_if = "Option::is_none")]
         pub highest_ward_kills: Option<i32>,
         /// `immobilizeAndKillWithAlly`.
-        #[serde(
-            rename = "immobilizeAndKillWithAlly",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "immobilizeAndKillWithAlly", skip_serializing_if = "Option::is_none")]
         pub immobilize_and_kill_with_ally: Option<i32>,
         /// `InfernalScalePickup`.
-        #[serde(
-            rename = "InfernalScalePickup",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "InfernalScalePickup", skip_serializing_if = "Option::is_none")]
         pub infernal_scale_pickup: Option<i32>,
         /// `initialBuffCount`.
         #[serde(rename = "initialBuffCount", skip_serializing_if = "Option::is_none")]
@@ -1063,16 +997,10 @@ pub mod match_v5 {
         #[serde(rename = "initialCrabCount", skip_serializing_if = "Option::is_none")]
         pub initial_crab_count: Option<i32>,
         /// `jungleCsBefore10Minutes`.
-        #[serde(
-            rename = "jungleCsBefore10Minutes",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "jungleCsBefore10Minutes", skip_serializing_if = "Option::is_none")]
         pub jungle_cs_before10_minutes: Option<f32>,
         /// `junglerKillsEarlyJungle`.
-        #[serde(
-            rename = "junglerKillsEarlyJungle",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "junglerKillsEarlyJungle", skip_serializing_if = "Option::is_none")]
         pub jungler_kills_early_jungle: Option<i32>,
         /// `junglerTakedownsNearDamagedEpicMonster`.
         #[serde(
@@ -1090,10 +1018,7 @@ pub mod match_v5 {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub kda: Option<f32>,
         /// `killAfterHiddenWithAlly`.
-        #[serde(
-            rename = "killAfterHiddenWithAlly",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "killAfterHiddenWithAlly", skip_serializing_if = "Option::is_none")]
         pub kill_after_hidden_with_ally: Option<i32>,
         /// `killParticipation`.
         #[serde(rename = "killParticipation", skip_serializing_if = "Option::is_none")]
@@ -1108,10 +1033,7 @@ pub mod match_v5 {
         #[serde(rename = "killingSprees", skip_serializing_if = "Option::is_none")]
         pub killing_sprees: Option<i32>,
         /// `killsNearEnemyTurret`.
-        #[serde(
-            rename = "killsNearEnemyTurret",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "killsNearEnemyTurret", skip_serializing_if = "Option::is_none")]
         pub kills_near_enemy_turret: Option<i32>,
         /// `killsOnLanersEarlyJungleAsJungler`.
         #[serde(
@@ -1132,40 +1054,22 @@ pub mod match_v5 {
         )]
         pub kills_on_recently_healed_by_aram_pack: Option<i32>,
         /// `killsUnderOwnTurret`.
-        #[serde(
-            rename = "killsUnderOwnTurret",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "killsUnderOwnTurret", skip_serializing_if = "Option::is_none")]
         pub kills_under_own_turret: Option<i32>,
         /// `killsWithHelpFromEpicMonster`.
-        #[serde(
-            rename = "killsWithHelpFromEpicMonster",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "killsWithHelpFromEpicMonster", skip_serializing_if = "Option::is_none")]
         pub kills_with_help_from_epic_monster: Option<i32>,
         /// `knockEnemyIntoTeamAndKill`.
-        #[serde(
-            rename = "knockEnemyIntoTeamAndKill",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "knockEnemyIntoTeamAndKill", skip_serializing_if = "Option::is_none")]
         pub knock_enemy_into_team_and_kill: Option<i32>,
         /// `landSkillShotsEarlyGame`.
-        #[serde(
-            rename = "landSkillShotsEarlyGame",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "landSkillShotsEarlyGame", skip_serializing_if = "Option::is_none")]
         pub land_skill_shots_early_game: Option<i32>,
         /// `laneMinionsFirst10Minutes`.
-        #[serde(
-            rename = "laneMinionsFirst10Minutes",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "laneMinionsFirst10Minutes", skip_serializing_if = "Option::is_none")]
         pub lane_minions_first10_minutes: Option<i32>,
         /// `laningPhaseGoldExpAdvantage`.
-        #[serde(
-            rename = "laningPhaseGoldExpAdvantage",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "laningPhaseGoldExpAdvantage", skip_serializing_if = "Option::is_none")]
         pub laning_phase_gold_exp_advantage: Option<i32>,
         /// `legendaryCount`.
         #[serde(rename = "legendaryCount", skip_serializing_if = "Option::is_none")]
@@ -1177,37 +1081,22 @@ pub mod match_v5 {
         #[serde(rename = "lostAnInhibitor", skip_serializing_if = "Option::is_none")]
         pub lost_an_inhibitor: Option<i32>,
         /// `maxCsAdvantageOnLaneOpponent`.
-        #[serde(
-            rename = "maxCsAdvantageOnLaneOpponent",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "maxCsAdvantageOnLaneOpponent", skip_serializing_if = "Option::is_none")]
         pub max_cs_advantage_on_lane_opponent: Option<f32>,
         /// `maxKillDeficit`.
         #[serde(rename = "maxKillDeficit", skip_serializing_if = "Option::is_none")]
         pub max_kill_deficit: Option<i32>,
         /// `maxLevelLeadLaneOpponent`.
-        #[serde(
-            rename = "maxLevelLeadLaneOpponent",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "maxLevelLeadLaneOpponent", skip_serializing_if = "Option::is_none")]
         pub max_level_lead_lane_opponent: Option<i32>,
         /// `mejaisFullStackInTime`.
-        #[serde(
-            rename = "mejaisFullStackInTime",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "mejaisFullStackInTime", skip_serializing_if = "Option::is_none")]
         pub mejais_full_stack_in_time: Option<i32>,
         /// `moreEnemyJungleThanOpponent`.
-        #[serde(
-            rename = "moreEnemyJungleThanOpponent",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "moreEnemyJungleThanOpponent", skip_serializing_if = "Option::is_none")]
         pub more_enemy_jungle_than_opponent: Option<f32>,
         /// `mostWardsDestroyedOneSweeper`.
-        #[serde(
-            rename = "mostWardsDestroyedOneSweeper",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "mostWardsDestroyedOneSweeper", skip_serializing_if = "Option::is_none")]
         pub most_wards_destroyed_one_sweeper: Option<i32>,
         /// This is an offshoot of the OneStone challenge. The code checks if a spell with the same
         /// instance ID does the final point of damage to at least 2 Champions. It doesn't matter if
@@ -1215,10 +1104,7 @@ pub mod match_v5 {
         #[serde(rename = "multiKillOneSpell", skip_serializing_if = "Option::is_none")]
         pub multi_kill_one_spell: Option<i32>,
         /// `multiTurretRiftHeraldCount`.
-        #[serde(
-            rename = "multiTurretRiftHeraldCount",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "multiTurretRiftHeraldCount", skip_serializing_if = "Option::is_none")]
         pub multi_turret_rift_herald_count: Option<i32>,
         /// `multikills`.
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -1242,16 +1128,10 @@ pub mod match_v5 {
         #[serde(rename = "outnumberedKills", skip_serializing_if = "Option::is_none")]
         pub outnumbered_kills: Option<i32>,
         /// `outnumberedNexusKill`.
-        #[serde(
-            rename = "outnumberedNexusKill",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "outnumberedNexusKill", skip_serializing_if = "Option::is_none")]
         pub outnumbered_nexus_kill: Option<i32>,
         /// `perfectDragonSoulsTaken`.
-        #[serde(
-            rename = "perfectDragonSoulsTaken",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "perfectDragonSoulsTaken", skip_serializing_if = "Option::is_none")]
         pub perfect_dragon_souls_taken: Option<i32>,
         /// `perfectGame`.
         #[serde(rename = "perfectGame", skip_serializing_if = "Option::is_none")]
@@ -1260,10 +1140,7 @@ pub mod match_v5 {
         #[serde(rename = "pickKillWithAlly", skip_serializing_if = "Option::is_none")]
         pub pick_kill_with_ally: Option<i32>,
         /// `playedChampSelectPosition`.
-        #[serde(
-            rename = "playedChampSelectPosition",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "playedChampSelectPosition", skip_serializing_if = "Option::is_none")]
         pub played_champ_select_position: Option<i32>,
         /// `poroExplosions`.
         #[serde(rename = "poroExplosions", skip_serializing_if = "Option::is_none")]
@@ -1278,10 +1155,7 @@ pub mod match_v5 {
         #[serde(rename = "quickSoloKills", skip_serializing_if = "Option::is_none")]
         pub quick_solo_kills: Option<i32>,
         /// `riftHeraldTakedowns`.
-        #[serde(
-            rename = "riftHeraldTakedowns",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "riftHeraldTakedowns", skip_serializing_if = "Option::is_none")]
         pub rift_herald_takedowns: Option<i32>,
         /// `saveAllyFromDeath`.
         #[serde(rename = "saveAllyFromDeath", skip_serializing_if = "Option::is_none")]
@@ -1311,19 +1185,13 @@ pub mod match_v5 {
         #[serde(rename = "soloKills", skip_serializing_if = "Option::is_none")]
         pub solo_kills: Option<i32>,
         /// `soloTurretsLategame`.
-        #[serde(
-            rename = "soloTurretsLategame",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "soloTurretsLategame", skip_serializing_if = "Option::is_none")]
         pub solo_turrets_lategame: Option<i32>,
         /// `stealthWardsPlaced`.
         #[serde(rename = "stealthWardsPlaced", skip_serializing_if = "Option::is_none")]
         pub stealth_wards_placed: Option<i32>,
         /// `survivedSingleDigitHpCount`.
-        #[serde(
-            rename = "survivedSingleDigitHpCount",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "survivedSingleDigitHpCount", skip_serializing_if = "Option::is_none")]
         pub survived_single_digit_hp_count: Option<i32>,
         /// `survivedThreeImmobilizesInFight`.
         #[serde(
@@ -1338,19 +1206,13 @@ pub mod match_v5 {
         #[serde(rename = "SWARM_DefeatBriar", skip_serializing_if = "Option::is_none")]
         pub swarm_defeat_briar: Option<i32>,
         /// `SWARM_DefeatMiniBosses`.
-        #[serde(
-            rename = "SWARM_DefeatMiniBosses",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "SWARM_DefeatMiniBosses", skip_serializing_if = "Option::is_none")]
         pub swarm_defeat_mini_bosses: Option<i32>,
         /// `SWARM_EvolveWeapon`.
         #[serde(rename = "SWARM_EvolveWeapon", skip_serializing_if = "Option::is_none")]
         pub swarm_evolve_weapon: Option<i32>,
         /// `SWARM_Have3Passives`.
-        #[serde(
-            rename = "SWARM_Have3Passives",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "SWARM_Have3Passives", skip_serializing_if = "Option::is_none")]
         pub swarm_have3_passives: Option<i32>,
         /// `SWARM_KillEnemy`.
         #[serde(rename = "SWARM_KillEnemy", skip_serializing_if = "Option::is_none")]
@@ -1365,16 +1227,10 @@ pub mod match_v5 {
         #[serde(rename = "SWARM_Survive15Min", skip_serializing_if = "Option::is_none")]
         pub swarm_survive15_min: Option<i32>,
         /// `SWARM_WinWith5EvolvedWeapons`.
-        #[serde(
-            rename = "SWARM_WinWith5EvolvedWeapons",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "SWARM_WinWith5EvolvedWeapons", skip_serializing_if = "Option::is_none")]
         pub swarm_win_with5_evolved_weapons: Option<i32>,
         /// `takedownOnFirstTurret`.
-        #[serde(
-            rename = "takedownOnFirstTurret",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "takedownOnFirstTurret", skip_serializing_if = "Option::is_none")]
         pub takedown_on_first_turret: Option<i32>,
         /// `takedowns`.
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -1392,67 +1248,40 @@ pub mod match_v5 {
         )]
         pub takedowns_before_jungle_minion_spawn: Option<i32>,
         /// `takedownsFirst25Minutes`.
-        #[serde(
-            rename = "takedownsFirst25Minutes",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "takedownsFirst25Minutes", skip_serializing_if = "Option::is_none")]
         pub takedowns_first25_minutes: Option<i32>,
         /// `takedownsFirstXMinutes`.
-        #[serde(
-            rename = "takedownsFirstXMinutes",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "takedownsFirstXMinutes", skip_serializing_if = "Option::is_none")]
         pub takedowns_first_x_minutes: Option<i32>,
         /// `takedownsInAlcove`.
         #[serde(rename = "takedownsInAlcove", skip_serializing_if = "Option::is_none")]
         pub takedowns_in_alcove: Option<i32>,
         /// `takedownsInEnemyFountain`.
-        #[serde(
-            rename = "takedownsInEnemyFountain",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "takedownsInEnemyFountain", skip_serializing_if = "Option::is_none")]
         pub takedowns_in_enemy_fountain: Option<i32>,
         /// `teamBaronKills`.
         #[serde(rename = "teamBaronKills", skip_serializing_if = "Option::is_none")]
         pub team_baron_kills: Option<i32>,
         /// `teamDamagePercentage`.
-        #[serde(
-            rename = "teamDamagePercentage",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "teamDamagePercentage", skip_serializing_if = "Option::is_none")]
         pub team_damage_percentage: Option<f32>,
         /// `teamElderDragonKills`.
-        #[serde(
-            rename = "teamElderDragonKills",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "teamElderDragonKills", skip_serializing_if = "Option::is_none")]
         pub team_elder_dragon_kills: Option<i32>,
         /// `teamRiftHeraldKills`.
-        #[serde(
-            rename = "teamRiftHeraldKills",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "teamRiftHeraldKills", skip_serializing_if = "Option::is_none")]
         pub team_rift_herald_kills: Option<i32>,
         /// `teleportTakedowns`.
         #[serde(rename = "teleportTakedowns", skip_serializing_if = "Option::is_none")]
         pub teleport_takedowns: Option<i32>,
         /// `thirdInhibitorDestroyedTime`.
-        #[serde(
-            rename = "thirdInhibitorDestroyedTime",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "thirdInhibitorDestroyedTime", skip_serializing_if = "Option::is_none")]
         pub third_inhibitor_destroyed_time: Option<f64>,
         /// `threeWardsOneSweeperCount`.
-        #[serde(
-            rename = "threeWardsOneSweeperCount",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "threeWardsOneSweeperCount", skip_serializing_if = "Option::is_none")]
         pub three_wards_one_sweeper_count: Option<i32>,
         /// `tookLargeDamageSurvived`.
-        #[serde(
-            rename = "tookLargeDamageSurvived",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "tookLargeDamageSurvived", skip_serializing_if = "Option::is_none")]
         pub took_large_damage_survived: Option<i32>,
         /// `turretPlatesTaken`.
         #[serde(rename = "turretPlatesTaken", skip_serializing_if = "Option::is_none")]
@@ -1463,22 +1292,13 @@ pub mod match_v5 {
         /// Any player who damages a tower that is destroyed within 30 seconds of a Rift Herald
         /// charge will receive credit. A player who does not damage the tower will not receive
         /// credit.
-        #[serde(
-            rename = "turretsTakenWithRiftHerald",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "turretsTakenWithRiftHerald", skip_serializing_if = "Option::is_none")]
         pub turrets_taken_with_rift_herald: Option<i32>,
         /// `twentyMinionsIn3SecondsCount`.
-        #[serde(
-            rename = "twentyMinionsIn3SecondsCount",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "twentyMinionsIn3SecondsCount", skip_serializing_if = "Option::is_none")]
         pub twenty_minions_in3_seconds_count: Option<i32>,
         /// `twoWardsOneSweeperCount`.
-        #[serde(
-            rename = "twoWardsOneSweeperCount",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "twoWardsOneSweeperCount", skip_serializing_if = "Option::is_none")]
         pub two_wards_one_sweeper_count: Option<i32>,
         /// `unseenRecalls`.
         #[serde(rename = "unseenRecalls", skip_serializing_if = "Option::is_none")]
@@ -1490,10 +1310,7 @@ pub mod match_v5 {
         )]
         pub vision_score_advantage_lane_opponent: Option<f32>,
         /// `visionScorePerMinute`.
-        #[serde(
-            rename = "visionScorePerMinute",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "visionScorePerMinute", skip_serializing_if = "Option::is_none")]
         pub vision_score_per_minute: Option<f32>,
         /// `voidMonsterKill`.
         #[serde(rename = "voidMonsterKill", skip_serializing_if = "Option::is_none")]
@@ -1502,19 +1319,13 @@ pub mod match_v5 {
         #[serde(rename = "wardTakedowns", skip_serializing_if = "Option::is_none")]
         pub ward_takedowns: Option<i32>,
         /// `wardTakedownsBefore20M`.
-        #[serde(
-            rename = "wardTakedownsBefore20M",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "wardTakedownsBefore20M", skip_serializing_if = "Option::is_none")]
         pub ward_takedowns_before20_m: Option<i32>,
         /// `wardsGuarded`.
         #[serde(rename = "wardsGuarded", skip_serializing_if = "Option::is_none")]
         pub wards_guarded: Option<i32>,
         /// `12AssistStreakCount`.
-        #[serde(
-            rename = "12AssistStreakCount",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "12AssistStreakCount", skip_serializing_if = "Option::is_none")]
         pub x12_assist_streak_count: Option<i32>,
     }
 
@@ -1645,10 +1456,7 @@ pub mod match_v5 {
         #[serde(rename = "afterId", skip_serializing_if = "Option::is_none")]
         pub after_id: Option<i32>,
         /// `assistingParticipantIds`.
-        #[serde(
-            rename = "assistingParticipantIds",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "assistingParticipantIds", skip_serializing_if = "Option::is_none")]
         pub assisting_participant_ids: Option<Vec<i32>>,
         /// `beforeId`.
         #[serde(rename = "beforeId", skip_serializing_if = "Option::is_none")]
@@ -1742,25 +1550,16 @@ pub mod match_v5 {
         #[serde(rename = "victimDamageDealt", skip_serializing_if = "Option::is_none")]
         pub victim_damage_dealt: Option<Vec<MatchTimelineVictimDamage>>,
         /// `victimDamageReceived`.
-        #[serde(
-            rename = "victimDamageReceived",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "victimDamageReceived", skip_serializing_if = "Option::is_none")]
         pub victim_damage_received: Option<Vec<MatchTimelineVictimDamage>>,
         /// `victimId`.
         #[serde(rename = "victimId", skip_serializing_if = "Option::is_none")]
         pub victim_id: Option<i32>,
         /// `victimTeamfightDamageDealt`.
-        #[serde(
-            rename = "victimTeamfightDamageDealt",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "victimTeamfightDamageDealt", skip_serializing_if = "Option::is_none")]
         pub victim_teamfight_damage_dealt: Option<Vec<MatchTimelineVictimDamage>>,
         /// `victimTeamfightDamageReceived`.
-        #[serde(
-            rename = "victimTeamfightDamageReceived",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "victimTeamfightDamageReceived", skip_serializing_if = "Option::is_none")]
         pub victim_teamfight_damage_received: Option<Vec<MatchTimelineVictimDamage>>,
         /// `wardType`.
         #[serde(rename = "wardType", skip_serializing_if = "Option::is_none")]
@@ -2086,16 +1885,10 @@ pub mod match_v5 {
         #[serde(rename = "consumablesPurchased")]
         pub consumables_purchased: i32,
         /// `damageDealtToBuildings`.
-        #[serde(
-            rename = "damageDealtToBuildings",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "damageDealtToBuildings", skip_serializing_if = "Option::is_none")]
         pub damage_dealt_to_buildings: Option<i32>,
         /// `damageDealtToEpicMonsters`.
-        #[serde(
-            rename = "damageDealtToEpicMonsters",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "damageDealtToEpicMonsters", skip_serializing_if = "Option::is_none")]
         pub damage_dealt_to_epic_monsters: Option<i32>,
         /// `damageDealtToObjectives`.
         #[serde(rename = "damageDealtToObjectives")]
@@ -2121,10 +1914,7 @@ pub mod match_v5 {
         #[serde(rename = "dragonKills")]
         pub dragon_kills: i32,
         /// `eligibleForProgression`.
-        #[serde(
-            rename = "eligibleForProgression",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "eligibleForProgression", skip_serializing_if = "Option::is_none")]
         pub eligible_for_progression: Option<bool>,
         /// Yellow questionmark
         #[serde(rename = "enemyMissingPings", skip_serializing_if = "Option::is_none")]
@@ -2150,10 +1940,7 @@ pub mod match_v5 {
         #[serde(rename = "gameEndedInEarlySurrender")]
         pub game_ended_in_early_surrender: bool,
         /// `gameEndedInIGNBSurrender`.
-        #[serde(
-            rename = "gameEndedInIGNBSurrender",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "gameEndedInIGNBSurrender", skip_serializing_if = "Option::is_none")]
         pub game_ended_in_ignb_surrender: Option<bool>,
         /// `gameEndedInSurrender`.
         #[serde(rename = "gameEndedInSurrender")]
@@ -2342,10 +2129,7 @@ pub mod match_v5 {
         #[serde(rename = "playerSubteamId", skip_serializing_if = "Option::is_none")]
         pub player_subteam_id: Option<i32>,
         /// `positionAssignedByMatchmaking`.
-        #[serde(
-            rename = "positionAssignedByMatchmaking",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "positionAssignedByMatchmaking", skip_serializing_if = "Option::is_none")]
         pub position_assigned_by_matchmaking: Option<String>,
         /// `profileIcon`.
         #[serde(rename = "profileIcon")]
@@ -2377,10 +2161,7 @@ pub mod match_v5 {
         #[serde(rename = "roleBoundItem", skip_serializing_if = "Option::is_none")]
         pub role_bound_item: Option<i32>,
         /// `selectedRolePreferences`.
-        #[serde(
-            rename = "selectedRolePreferences",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "selectedRolePreferences", skip_serializing_if = "Option::is_none")]
         pub selected_role_preferences: Option<String>,
         /// `sightWardsBoughtInGame`.
         #[serde(rename = "sightWardsBoughtInGame")]
@@ -2428,10 +2209,7 @@ pub mod match_v5 {
         #[serde(rename = "teamId")]
         pub team_id: i32,
         /// `teamIGNBSurrendered`.
-        #[serde(
-            rename = "teamIGNBSurrendered",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "teamIGNBSurrendered", skip_serializing_if = "Option::is_none")]
         pub team_ignb_surrendered: Option<bool>,
         /// Both individualPosition and teamPosition are computed by the game server and are
         /// different versions of the most likely position played by a player. The
@@ -2449,10 +2227,7 @@ pub mod match_v5 {
         #[serde(rename = "timePlayed")]
         pub time_played: i32,
         /// `totalAllyJungleMinionsKilled`.
-        #[serde(
-            rename = "totalAllyJungleMinionsKilled",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "totalAllyJungleMinionsKilled", skip_serializing_if = "Option::is_none")]
         pub total_ally_jungle_minions_killed: Option<i32>,
         /// `totalDamageDealt`.
         #[serde(rename = "totalDamageDealt")]
@@ -2467,10 +2242,7 @@ pub mod match_v5 {
         #[serde(rename = "totalDamageTaken")]
         pub total_damage_taken: i32,
         /// `totalEnemyJungleMinionsKilled`.
-        #[serde(
-            rename = "totalEnemyJungleMinionsKilled",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "totalEnemyJungleMinionsKilled", skip_serializing_if = "Option::is_none")]
         pub total_enemy_jungle_minions_killed: Option<i32>,
         /// Whenever positive health is applied (which translates to all heals in the game but not
         /// things like regeneration), totalHeal is incremented by the amount of health received.
@@ -2548,10 +2320,7 @@ pub mod match_v5 {
         )]
         pub was_premade_with_severe_transgressor: Option<bool>,
         /// `wasSevereTransgressor`.
-        #[serde(
-            rename = "wasSevereTransgressor",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "wasSevereTransgressor", skip_serializing_if = "Option::is_none")]
         pub was_severe_transgressor: Option<bool>,
         /// `win`.
         pub win: bool,
@@ -2607,10 +2376,7 @@ pub mod match_v5 {
     #[derive(Clone, Debug, PartialEq, serde::Deserialize, serde::Serialize)]
     pub struct ParticipantPlayerBehaviorDto {
         /// `PlayerBehavior_IsHeroInCombat`.
-        #[serde(
-            rename = "PlayerBehavior_IsHeroInCombat",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "PlayerBehavior_IsHeroInCombat", skip_serializing_if = "Option::is_none")]
         pub player_behavior_is_hero_in_combat: Option<i32>,
     }
 
@@ -3342,16 +3108,10 @@ pub mod tft_match_v1 {
         #[serde(rename = "DamageDealt", skip_serializing_if = "Option::is_none")]
         pub damage_dealt: Option<i32>,
         /// `DamageDealtToObjectives`.
-        #[serde(
-            rename = "DamageDealtToObjectives",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "DamageDealtToObjectives", skip_serializing_if = "Option::is_none")]
         pub damage_dealt_to_objectives: Option<i32>,
         /// `DamageDealtToTurrets`.
-        #[serde(
-            rename = "DamageDealtToTurrets",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "DamageDealtToTurrets", skip_serializing_if = "Option::is_none")]
         pub damage_dealt_to_turrets: Option<i32>,
         /// `DamageTaken`.
         #[serde(rename = "DamageTaken", skip_serializing_if = "Option::is_none")]
@@ -3369,10 +3129,7 @@ pub mod tft_match_v1 {
         #[serde(rename = "GoldSpent", skip_serializing_if = "Option::is_none")]
         pub gold_spent: Option<i32>,
         /// `InhibitorsDestroyed`.
-        #[serde(
-            rename = "InhibitorsDestroyed",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "InhibitorsDestroyed", skip_serializing_if = "Option::is_none")]
         pub inhibitors_destroyed: Option<i32>,
         /// `KillingSprees`.
         #[serde(rename = "KillingSprees", skip_serializing_if = "Option::is_none")]
@@ -3381,10 +3138,7 @@ pub mod tft_match_v1 {
         #[serde(rename = "Kills", skip_serializing_if = "Option::is_none")]
         pub kills: Option<i32>,
         /// `LargestKillingSpree`.
-        #[serde(
-            rename = "LargestKillingSpree",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "LargestKillingSpree", skip_serializing_if = "Option::is_none")]
         pub largest_killing_spree: Option<i32>,
         /// `LargestMultiKill`.
         #[serde(rename = "LargestMultiKill", skip_serializing_if = "Option::is_none")]
@@ -3393,10 +3147,7 @@ pub mod tft_match_v1 {
         #[serde(rename = "MagicDamageDealt", skip_serializing_if = "Option::is_none")]
         pub magic_damage_dealt: Option<i32>,
         /// `MagicDamageDealtToChampions`.
-        #[serde(
-            rename = "MagicDamageDealtToChampions",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "MagicDamageDealtToChampions", skip_serializing_if = "Option::is_none")]
         pub magic_damage_dealt_to_champions: Option<i32>,
         /// `MagicDamageTaken`.
         #[serde(rename = "MagicDamageTaken", skip_serializing_if = "Option::is_none")]
@@ -3411,10 +3162,7 @@ pub mod tft_match_v1 {
         #[serde(rename = "PentaKills", skip_serializing_if = "Option::is_none")]
         pub penta_kills: Option<i32>,
         /// `PhysicalDamageDealt`.
-        #[serde(
-            rename = "PhysicalDamageDealt",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "PhysicalDamageDealt", skip_serializing_if = "Option::is_none")]
         pub physical_damage_dealt: Option<i32>,
         /// `PhysicalDamageDealtToChampions`.
         #[serde(
@@ -3423,10 +3171,7 @@ pub mod tft_match_v1 {
         )]
         pub physical_damage_dealt_to_champions: Option<i32>,
         /// `PhysicalDamageTaken`.
-        #[serde(
-            rename = "PhysicalDamageTaken",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "PhysicalDamageTaken", skip_serializing_if = "Option::is_none")]
         pub physical_damage_taken: Option<i32>,
         /// `PlayerScore0`.
         #[serde(rename = "PlayerScore0", skip_serializing_if = "Option::is_none")]
@@ -3474,19 +3219,13 @@ pub mod tft_match_v1 {
         #[serde(rename = "Spell4Casts", skip_serializing_if = "Option::is_none")]
         pub spell4_casts: Option<i32>,
         /// `SummonerSpell1Casts`.
-        #[serde(
-            rename = "SummonerSpell1Casts",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "SummonerSpell1Casts", skip_serializing_if = "Option::is_none")]
         pub summoner_spell1_casts: Option<i32>,
         /// `TimeCCOthers`.
         #[serde(rename = "TimeCCOthers", skip_serializing_if = "Option::is_none")]
         pub time_cc_others: Option<i32>,
         /// `TotalDamageDealtToChampions`.
-        #[serde(
-            rename = "TotalDamageDealtToChampions",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "TotalDamageDealtToChampions", skip_serializing_if = "Option::is_none")]
         pub total_damage_dealt_to_champions: Option<i32>,
         /// `TotalMinionsKilled`.
         #[serde(rename = "TotalMinionsKilled", skip_serializing_if = "Option::is_none")]
@@ -3498,10 +3237,7 @@ pub mod tft_match_v1 {
         #[serde(rename = "TrueDamageDealt", skip_serializing_if = "Option::is_none")]
         pub true_damage_dealt: Option<i32>,
         /// `TrueDamageDealtToChampions`.
-        #[serde(
-            rename = "TrueDamageDealtToChampions",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "TrueDamageDealtToChampions", skip_serializing_if = "Option::is_none")]
         pub true_damage_dealt_to_champions: Option<i32>,
         /// `TrueDamageTaken`.
         #[serde(rename = "TrueDamageTaken", skip_serializing_if = "Option::is_none")]
@@ -3698,10 +3434,7 @@ pub mod tournament_stub_v5 {
         /// lobby. NOTE: We currently do not enforce participants at the team level, but rather the
         /// aggregate of teamOne and teamTwo. We may add the ability to enforce at the team level in
         /// the future.
-        #[serde(
-            rename = "allowedParticipants",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "allowedParticipants", skip_serializing_if = "Option::is_none")]
         pub allowed_participants: Option<Vec<String>>,
         /// Checks if allowed participants are enough to make full teams.
         #[serde(rename = "enoughPlayers")]
@@ -3819,10 +3552,7 @@ pub mod tournament_v5 {
         /// lobby. NOTE: We currently do not enforce participants at the team level, but rather the
         /// aggregate of teamOne and teamTwo. We may add the ability to enforce at the team level in
         /// the future.
-        #[serde(
-            rename = "allowedParticipants",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "allowedParticipants", skip_serializing_if = "Option::is_none")]
         pub allowed_participants: Option<Vec<String>>,
         /// Checks if allowed participants are enough to make full teams.
         #[serde(rename = "enoughPlayers")]
@@ -3855,10 +3585,7 @@ pub mod tournament_v5 {
         /// lobby. NOTE: We currently do not enforce participants at the team level, but rather the
         /// aggregate of teamOne and teamTwo. We may add the ability to enforce at the team level in
         /// the future.
-        #[serde(
-            rename = "allowedParticipants",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "allowedParticipants", skip_serializing_if = "Option::is_none")]
         pub allowed_participants: Option<Vec<String>>,
         /// The map type
         /// (Legal values: SUMMONERS_RIFT, HOWLING_ABYSS)
@@ -4285,10 +4012,7 @@ pub mod val_console_match_v1 {
         #[serde(rename = "defuseLocation")]
         pub defuse_location: LocationDto,
         /// `defusePlayerLocations`.
-        #[serde(
-            rename = "defusePlayerLocations",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "defusePlayerLocations", skip_serializing_if = "Option::is_none")]
         pub defuse_player_locations: Option<Vec<PlayerLocationsDto>>,
         /// `defuseRoundTime`.
         #[serde(rename = "defuseRoundTime")]
@@ -4297,10 +4021,7 @@ pub mod val_console_match_v1 {
         #[serde(rename = "plantLocation")]
         pub plant_location: LocationDto,
         /// `plantPlayerLocations`.
-        #[serde(
-            rename = "plantPlayerLocations",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "plantPlayerLocations", skip_serializing_if = "Option::is_none")]
         pub plant_player_locations: Option<Vec<PlayerLocationsDto>>,
         /// `plantRoundTime`.
         #[serde(rename = "plantRoundTime")]
@@ -4883,10 +4604,7 @@ pub mod val_match_v1 {
         #[serde(rename = "defuseLocation")]
         pub defuse_location: LocationDto,
         /// `defusePlayerLocations`.
-        #[serde(
-            rename = "defusePlayerLocations",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "defusePlayerLocations", skip_serializing_if = "Option::is_none")]
         pub defuse_player_locations: Option<Vec<PlayerLocationsDto>>,
         /// `defuseRoundTime`.
         #[serde(rename = "defuseRoundTime")]
@@ -4895,10 +4613,7 @@ pub mod val_match_v1 {
         #[serde(rename = "plantLocation")]
         pub plant_location: LocationDto,
         /// `plantPlayerLocations`.
-        #[serde(
-            rename = "plantPlayerLocations",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "plantPlayerLocations", skip_serializing_if = "Option::is_none")]
         pub plant_player_locations: Option<Vec<PlayerLocationsDto>>,
         /// `plantRoundTime`.
         #[serde(rename = "plantRoundTime")]
@@ -4960,16 +4675,10 @@ pub mod val_ranked_v1 {
         #[serde(rename = "actId")]
         pub act_id: String,
         /// `immortalStartingIndex`.
-        #[serde(
-            rename = "immortalStartingIndex",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "immortalStartingIndex", skip_serializing_if = "Option::is_none")]
         pub immortal_starting_index: Option<i64>,
         /// `immortalStartingPage`.
-        #[serde(
-            rename = "immortalStartingPage",
-            skip_serializing_if = "Option::is_none"
-        )]
+        #[serde(rename = "immortalStartingPage", skip_serializing_if = "Option::is_none")]
         pub immortal_starting_page: Option<i64>,
         /// `players`.
         pub players: Vec<PlayerDto>,

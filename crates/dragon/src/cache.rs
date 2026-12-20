@@ -27,10 +27,7 @@ impl DragonCache {
     #[must_use]
     pub fn new() -> DragonCache {
         DragonCache {
-            inner: Mutex::new(Inner {
-                entries: FxHashMap::default(),
-                order: VecDeque::new(),
-            }),
+            inner: Mutex::new(Inner { entries: FxHashMap::default(), order: VecDeque::new() }),
         }
     }
 
@@ -63,10 +60,7 @@ impl DragonCache {
         while inner.entries.len() >= ENTRIES_MAX {
             iterations += 1;
 
-            assert!(
-                iterations <= ENTRIES_MAX + 1,
-                "eviction exceeded {ENTRIES_MAX} iterations"
-            );
+            assert!(iterations <= ENTRIES_MAX + 1, "eviction exceeded {ENTRIES_MAX} iterations");
 
             let Some(evicted) = inner.order.pop_front() else {
                 break;
@@ -75,13 +69,7 @@ impl DragonCache {
             inner.entries.remove(&evicted);
         }
 
-        inner.entries.insert(
-            key,
-            Entry {
-                bytes: bytes.clone(),
-                url: Box::from(url),
-            },
-        );
+        inner.entries.insert(key, Entry { bytes: bytes.clone(), url: Box::from(url) });
 
         inner.order.push_back(key);
 
@@ -92,9 +80,7 @@ impl DragonCache {
     }
 
     fn lock(&self) -> std::sync::MutexGuard<'_, Inner> {
-        self.inner
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
+        self.inner.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 }
 

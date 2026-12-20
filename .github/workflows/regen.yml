@@ -1,43 +1,48 @@
 name: regen
 
 on:
-  schedule:
-    - cron: "0 9 * * *"
-  workflow_dispatch:
+    schedule:
+        - cron: "0 9 * * *"
+    workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+    contents: read
 
 jobs:
-  regen:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
+    regen:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            pull-requests: write
+        steps:
+            - uses: actions/checkout@v7
 
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy, rustfmt
+            - uses: dtolnay/rust-toolchain@nightly
+              with:
+                  components: rustfmt
 
-      - uses: Swatinem/rust-cache@v2
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                  components: clippy
 
-      - name: Regenerate from upstream specs
-        run: cargo run --package srcgen
+            - uses: Swatinem/rust-cache@v2
 
-      - name: Format generated output
-        run: cargo fmt
+            - name: Generate
+              run: cargo run --package srcgen
 
-      - name: Verify workspace compiles
-        run: cargo clippy --all-targets
+            - name: Format
+              run: cargo +nightly fmt --all
 
-      - name: Open pull request when output changed
-        uses: peter-evans/create-pull-request@v8
-        with:
-          branch: regen/srcgen
-          commit-message: "chore: regenerate srcgen output from upstream specs"
-          title: "chore: regenerate srcgen output"
-          body: |
-            Automated regeneration. Upstream spec files (riotapi-schema, CommunityDragon) changed since the last run.
+            - name: Lint
+              run: cargo clippy --workspace --all-targets
 
-            Review the diff for removed endpoints or renamed models before merging.
-          delete-branch: true
+            - uses: peter-evans/create-pull-request@v8
+              with:
+                  branch: regen/srcgen
+                  commit-message: Regenerate srcgen output from upstream specs
+                  title: Regenerate srcgen output
+                  body: |
+                      The upstream specs (riotapi-schema and CommunityDragon) changed since the last run.
+
+                      Review the diff for removed endpoints or renamed models before merging.
+                  delete-branch: true

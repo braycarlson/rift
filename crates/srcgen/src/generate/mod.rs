@@ -12,7 +12,13 @@ use std::path::Path;
 use anyhow::Context;
 
 use crate::spec::{
-    self, ChampionEntry, NumericEntry, OpenApi, QueueTypeEntry, RoutesTable, StringEntry,
+    self,
+    ChampionEntry,
+    NumericEntry,
+    OpenApi,
+    QueueTypeEntry,
+    RoutesTable,
+    StringEntry,
 };
 
 const CHAMPION_ID_MAX: i32 = i16::MAX as i32;
@@ -43,11 +49,7 @@ pub fn generate_all(
     spec_manual_directory: &Path,
     target_directory: &Path,
 ) -> anyhow::Result<()> {
-    assert!(
-        spec_directory.is_dir(),
-        "spec directory must exist: {}",
-        spec_directory.display()
-    );
+    assert!(spec_directory.is_dir(), "spec directory must exist: {}", spec_directory.display());
 
     let mut open_api: OpenApi = spec::spec_load(spec_directory, "openapi.json")?;
 
@@ -89,10 +91,7 @@ pub fn generate_all(
         ("endpoints.rs", endpoints::endpoints_generate(&open_api)?),
         ("meta.rs", meta::meta_generate(&open_api)?),
         ("mod.rs", MOD_SOURCE.to_string()),
-        (
-            "models.rs",
-            models::models_generate(&open_api.components.schemas)?,
-        ),
+        ("models.rs", models::models_generate(&open_api.components.schemas)?),
         ("routes.rs", routes::routes_generate(&routes_table)?),
     ];
 
@@ -119,10 +118,7 @@ fn champions_filter(entries: Vec<ChampionEntry>) -> Vec<ChampionEntry> {
         println!("skipped {count_skipped} champion entries with ids outside i16");
     }
 
-    assert!(
-        !retained.is_empty(),
-        "champion spec must retain at least one entry"
-    );
+    assert!(!retained.is_empty(), "champion spec must retain at least one entry");
 
     retained
 }
@@ -142,14 +138,8 @@ fn files_write(target_directory: &Path, files: &[(&str, String)]) -> anyhow::Res
     for (file_name, source) in files {
         iterations += 1;
 
-        assert!(
-            iterations <= GENERATED_FILE_COUNT,
-            "file count exceeds {GENERATED_FILE_COUNT}"
-        );
-        assert!(
-            !source.is_empty(),
-            "generated source must not be empty: {file_name}"
-        );
+        assert!(iterations <= GENERATED_FILE_COUNT, "file count exceeds {GENERATED_FILE_COUNT}");
+        assert!(!source.is_empty(), "generated source must not be empty: {file_name}");
 
         let path_target = target_directory.join(file_name);
 
@@ -165,10 +155,7 @@ fn files_write(target_directory: &Path, files: &[(&str, String)]) -> anyhow::Res
         println!("generated {}", path_target.display());
     }
 
-    assert!(
-        iterations == GENERATED_FILE_COUNT,
-        "all generated files must be written"
-    );
+    assert!(iterations == GENERATED_FILE_COUNT, "all generated files must be written");
 
     Ok(())
 }

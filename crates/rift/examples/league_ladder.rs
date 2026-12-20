@@ -14,11 +14,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .league_v4_get_challenger_league(PlatformRoute::Na1, queue_type::RANKED_SOLO_5X5)
         .await?;
 
-    println!(
-        "{} challenger: {} entries",
-        ladder.tier,
-        ladder.entries.len()
-    );
+    println!("{} challenger: {} entries", ladder.tier, ladder.entries.len());
 
     let mut entries = ladder.entries;
 

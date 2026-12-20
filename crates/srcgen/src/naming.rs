@@ -3,10 +3,7 @@ const IDENT_LENGTH_MAX: usize = 256;
 
 pub fn const_name(label: &str) -> String {
     assert!(!label.is_empty(), "label must not be empty");
-    assert!(
-        label.len() <= IDENT_LENGTH_MAX,
-        "label exceeds {IDENT_LENGTH_MAX}: {label}"
-    );
+    assert!(label.len() <= IDENT_LENGTH_MAX, "label exceeds {IDENT_LENGTH_MAX}: {label}");
 
     let mut result = String::with_capacity(label.len());
 
@@ -65,10 +62,7 @@ pub fn field_name(property_name: &str) -> String {
         result.push(character.to_ascii_lowercase());
     }
 
-    assert!(
-        !result.is_empty(),
-        "field name must not be empty: {property_name}"
-    );
+    assert!(!result.is_empty(), "field name must not be empty: {property_name}");
 
     if result.starts_with(|c: char| c.is_ascii_digit()) {
         result.insert(0, 'x');
@@ -142,10 +136,7 @@ pub fn is_rust_keyword(name: &str) -> bool {
 
 pub fn module_name(prefix: &str) -> String {
     assert!(!prefix.is_empty(), "prefix must not be empty");
-    assert!(
-        prefix.len() <= IDENT_LENGTH_MAX,
-        "prefix exceeds {IDENT_LENGTH_MAX}: {prefix}"
-    );
+    assert!(prefix.len() <= IDENT_LENGTH_MAX, "prefix exceeds {IDENT_LENGTH_MAX}: {prefix}");
 
     let mut result = String::with_capacity(prefix.len());
 
@@ -172,10 +163,7 @@ pub fn module_name(prefix: &str) -> String {
 
 pub fn pascal_name(snake: &str) -> String {
     assert!(!snake.is_empty(), "snake name must not be empty");
-    assert!(
-        snake.len() <= IDENT_LENGTH_MAX,
-        "snake name exceeds {IDENT_LENGTH_MAX}: {snake}"
-    );
+    assert!(snake.len() <= IDENT_LENGTH_MAX, "snake name exceeds {IDENT_LENGTH_MAX}: {snake}");
 
     let mut result = String::with_capacity(snake.len());
     let mut uppercase_next = true;
@@ -219,10 +207,7 @@ pub fn struct_name(raw_name: &str) -> String {
     while index < characters.len() {
         let character = characters[index];
 
-        assert!(
-            character.is_ascii_alphanumeric(),
-            "unexpected struct name character: {raw_name}"
-        );
+        assert!(character.is_ascii_alphanumeric(), "unexpected struct name character: {raw_name}");
 
         if !character.is_ascii_uppercase() {
             result.push(character);
@@ -241,10 +226,7 @@ pub fn struct_name(raw_name: &str) -> String {
         index = run_end;
     }
 
-    assert!(
-        !result.is_empty(),
-        "struct name must not be empty: {raw_name}"
-    );
+    assert!(!result.is_empty(), "struct name must not be empty: {raw_name}");
 
     let first = result.as_bytes()[0] as char;
 
@@ -288,10 +270,7 @@ fn struct_name_run(result: &mut String, characters: &[char], index: usize, run_e
 
 pub fn variant_name(key: &str) -> String {
     assert!(!key.is_empty(), "route key must not be empty");
-    assert!(
-        key.len() <= IDENT_LENGTH_MAX,
-        "route key exceeds {IDENT_LENGTH_MAX}: {key}"
-    );
+    assert!(key.len() <= IDENT_LENGTH_MAX, "route key exceeds {IDENT_LENGTH_MAX}: {key}");
 
     for character in key.chars() {
         assert!(
@@ -302,10 +281,7 @@ pub fn variant_name(key: &str) -> String {
 
     let first = key.as_bytes()[0] as char;
 
-    assert!(
-        first.is_ascii_lowercase(),
-        "route key must start with letter: {key}"
-    );
+    assert!(first.is_ascii_lowercase(), "route key must start with letter: {key}");
 
     let mut result = String::with_capacity(key.len());
 

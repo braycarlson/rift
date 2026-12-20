@@ -30,18 +30,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     };
 
-    let Some(match_data) = api
-        .tft_match_v1_get_match(RegionalRoute::Americas, match_id)
-        .await?
+    let Some(match_data) = api.tft_match_v1_get_match(RegionalRoute::Americas, match_id).await?
     else {
         return Ok(());
     };
 
-    println!(
-        "match {} had {} participants",
-        match_id,
-        match_data.info.participants.len()
-    );
+    println!("match {} had {} participants", match_id, match_data.info.participants.len());
 
     Ok(())
 }
