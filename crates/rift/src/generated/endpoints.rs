@@ -1377,27 +1377,23 @@ impl RiotApi {
         self.execute(plan).await
     }
 
-    /// Get player replays
+    /// Get player replays by access token
     ///
     /// # Riot API reference
     ///
-    /// Operation `match-v5.getReplay`:
-    /// <https://developer.riotgames.com/api-methods/#match-v5/GET_getReplay>
-    pub async fn match_v5_get_replay(
+    /// Operation `match-v5.getReplayByAccessToken`:
+    /// <https://developer.riotgames.com/api-methods/#match-v5/GET_getReplayByAccessToken>
+    pub async fn match_v5_get_replay_by_access_token(
         &self,
         route: RegionalRoute,
-        puuid: &str,
     ) -> Result<super::models::match_v5::ReplayDto, Error> {
-        assert!(!puuid.is_empty(), "puuid must not be empty");
-
-        let path =
-            Cow::Owned(format!("/lol/match/v5/matches/by-puuid/{}/replays", path_encode(puuid)));
+        let path = Cow::Borrowed("/lol/match/v5/matches/replays");
         let query_pairs: Vec<(&'static str, String)> = Vec::new();
 
         let plan = RequestPlan {
             auth: Auth::ApiKey,
             body: None,
-            endpoint_id: "match-v5.getReplay",
+            endpoint_id: "match-v5.getReplayByAccessToken",
             method: "GET",
             path,
             query: query_pairs,
