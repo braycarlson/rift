@@ -2507,6 +2507,8 @@ pub mod riftbound_content_v1 {
         pub collector_number: i64,
         /// `description`.
         pub description: String,
+        /// Optional field
+        pub effect: String,
         /// `faction`.
         pub faction: String,
         /// `flavorText`.
@@ -2514,8 +2516,6 @@ pub mod riftbound_content_v1 {
         pub flavor_text: String,
         /// Card ID
         pub id: String,
-        /// `keywords`.
-        pub keywords: Vec<String>,
         /// Card Name
         pub name: String,
         /// `rarity`.
@@ -2524,6 +2524,8 @@ pub mod riftbound_content_v1 {
         pub set: String,
         /// `stats`.
         pub stats: CardStatsDto,
+        /// `subtitle`.
+        pub subtitle: String,
         /// `tags`.
         pub tags: Vec<String>,
         /// Card Type

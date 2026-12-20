@@ -265,9 +265,9 @@ pub const ENDPOINTS: [Endpoint; 81] = [
         route_kind: RouteKind::Regional,
     },
     Endpoint {
-        id: "match-v5.getReplay",
+        id: "match-v5.getReplayByAccessToken",
         method: "GET",
-        path: "/lol/match/v5/matches/by-puuid/{puuid}/replays",
+        path: "/lol/match/v5/matches/replays",
         route_kind: RouteKind::Regional,
     },
     Endpoint {
