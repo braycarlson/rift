@@ -1,0 +1,4 @@
+.env
+.tigerstyle_cache/
+crates/srcgen/spec/
+target/

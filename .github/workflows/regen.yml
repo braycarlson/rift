@@ -1,0 +1,54 @@
+name: regen
+
+on:
+    schedule:
+        - cron: "0 9 * * *"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+env:
+    CARGO_TERM_COLOR: always
+
+jobs:
+    regen:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            pull-requests: write
+        defaults:
+            run:
+                shell: bash
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: dtolnay/rust-toolchain@nightly
+              with:
+                  components: rustfmt
+
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                  components: clippy
+
+            - uses: Swatinem/rust-cache@v2
+
+            - name: Generate
+              run: cargo run --package srcgen
+
+            - name: Format
+              run: cargo +nightly fmt --all
+
+            - name: Lint
+              run: cargo clippy --workspace --all-targets -- -D warnings
+
+            - uses: peter-evans/create-pull-request@v8
+              with:
+                  branch: regen/srcgen
+                  commit-message: Regenerate srcgen output from upstream specs
+                  title: Regenerate srcgen output
+                  body: |
+                      The upstream specs (riotapi-schema and CommunityDragon) changed since the last run.
+
+                      Review the diff for removed endpoints or renamed models before merging.
+                  delete-branch: true
